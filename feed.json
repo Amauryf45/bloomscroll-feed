@@ -2,6 +2,46 @@
  "version": 1,
  "items": [
   {
+   "id": "2026-11-30-anthropic-lattice-cryptanalysis-papers",
+   "date": "2026-11-30",
+   "headline": "Anthropic releases AI-found quantum lattice attack; experts say ML-KEM is not broken",
+   "short": "Anthropic published four lattice papers found by an internal Claude model and proved in Lean 4. One gives a quasi-polynomial quantum attack on low-rank Ring-LWE and Module-LWE. A cryptographers' group says the attack costs far too much to threaten ML-KEM or ML-DSA.",
+   "keyPoints": [
+    "Anthropic's formal-math repository holds four papers on lattices. Its README says an internal research Claude model found the results and AI models wrote the Lean 4 formalization.",
+    "The main result is a quantum algorithm that runs in quasi-polynomial time (n^O(log n) for fixed rank) against some Ring-LWE and Module-LWE problems over power-of-two cyclotomic rings. Its cost grows exponentially with the module rank.",
+    "The Cryptography Incident Review Group (CIRG) issued a statement on Nov 30. It says the attack needs an enormous amount of quantum computation and comes nowhere near breaking NIST's ML-KEM and ML-DSA standards.",
+    "CIRG found no better classical attack on mainstream lattice schemes and no quantum attack on unstructured lattices. Anthropic had shared the results with some CIRG members on Nov 16.",
+    "CIRG says the move to post-quantum cryptography should continue. Its advice is to pick the highest security level available, use hybrid schemes and build systems that can swap algorithms quickly.",
+    "Scott Aaronson calls it a major cryptanalysis result but not an imminent danger. He says he is uneasy that ML-KEM-512, which uses rank 2, now stays safe only because the attack's constant factors are huge.",
+    "The Lean proofs check 132 main theorem statements and 190 intermediate ones. A full build takes a little over an hour on 12 cores."
+   ],
+   "whyItMatters": "Lattice schemes underpin the post-quantum key exchange now being deployed in TLS and elsewhere. Nothing needs to change today, but the expert advice now favours higher security levels and hybrid schemes. This is the first published substance behind last week's rumours.",
+   "sources": [
+    {
+     "title": "anthropics/formal-math: Four papers on lattices, a Lean 4 formalization",
+     "url": "https://github.com/anthropics/formal-math/tree/main/lattices"
+    },
+    {
+     "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography (CIRG)",
+     "url": "https://cirg.org/statements/1/"
+    },
+    {
+     "title": "Now It Can Be Told (Scott Aaronson)",
+     "url": "https://scottaaronson.blog/?p=10405"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50707834"
+    }
+   ],
+   "tags": [
+    "security",
+    "ai-industry"
+   ],
+   "importance": 88,
+   "imageURL": "https://opengraph.githubassets.com/b54427ba467766f8e3667369a7619ac2f933531421d2f04ca6909c2bb7fded91/anthropics/formal-math"
+  },
+  {
    "id": "2026-11-30-antigravity-custom-agent-quota-reverted",
    "date": "2026-11-30",
    "headline": "Google reverts 4x quota charge for custom agents in Antigravity CLI after backlash",
@@ -32,6 +72,133 @@
    ],
    "importance": 55,
    "imageURL": "https://opengraph.githubassets.com/702ff8a3e7f35cc7bf79459c22167deb24c6cb7be626ffc1df860eab7574c2b0/google-antigravity/antigravity-cli/issues/1890"
+  },
+  {
+   "id": "2026-11-30-google-antigravity-bans-scoped",
+   "date": "2026-11-30",
+   "headline": "Google limits Antigravity bans to the tool, not the whole Google account",
+   "short": "After a Google account suspension went viral, Google said its anti-hijacking systems caused it, not Gemini or Antigravity use, and that it is expanding SMS verification. The updated Antigravity terms say a violation now suspends only Antigravity access, with a way to appeal.",
+   "keyPoints": [
+    "A user's whole Google account was suspended on Nov 28 after they activated a gifted trial. This raised fears that using Google's AI tools could cost developers access to Gmail and other services.",
+    "Google said the cause was automated systems that look for signs of account hijacking or abuse, not Antigravity or Gemini usage, and that such false positives are rare.",
+    "Google says SMS verification usually resolves these cases and that it is expanding its use, starting Nov 30. An appeal process remains the fallback.",
+    "Google says real policy violations lead it to disable only the service concerned, after warning the user, and the rest of the account is not affected.",
+    "Point 6 of the Antigravity terms used to allow suspending or terminating Antigravity and Gemini CLI accounts. It now allows only suspending Antigravity access, with an appeal path to get it back.",
+    "The terms now explicitly allow running the unmodified Antigravity harness through third-party UIs, subagents, the headless CLI and custom agents or MCP servers. Reselling or pooling entitlements is still forbidden."
+   ],
+   "whyItMatters": "You can now use Antigravity and Gemini tooling without risking your whole Google account. Custom agent and MCP setups are now explicitly allowed.",
+   "sources": [
+    {
+     "title": "Google updates Antigravity terms on account bans (9to5Google)",
+     "url": "https://9to5google.com/2026/11/30/google-antigravity-terms-account-bans/"
+    },
+    {
+     "title": "Google expands SMS verification after account suspension (9to5Google)",
+     "url": "https://9to5google.com/2026/11/29/google-account-suspensions-sms/"
+    },
+    {
+     "title": "Banned from Google?",
+     "url": "https://bannedfromgoogle.com/"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50687973"
+    }
+   ],
+   "tags": [
+    "ai-agents",
+    "dev-tools"
+   ],
+   "importance": 52,
+   "imageURL": "https://9to5google.com/wp-content/uploads/sites/4/2026/05/Google-Antigravity-1.jpg?quality=82&strip=all&resize=1200,628"
+  },
+  {
+   "id": "2026-11-30-mistral-multimodal-embed-clipstral",
+   "date": "2026-11-30",
+   "headline": "Mistral releases Clipstral, an open-weight embedding model for images, video and text",
+   "short": "Mistral Multimodal Embed (Clipstral) is a 1.24B-parameter model under Apache 2.0. It maps images, short videos and text in many languages into one 1024-dimension space for search and retrieval, and runs on a single GPU.",
+   "keyPoints": [
+    "The model has 1.24B parameters: a 409M vision encoder, a 50M video encoder and a 783M text encoder.",
+    "It keeps images at their native resolution and aspect ratio, encodes video as 16-frame clips and accepts text of any length. Everything lands in shared 1024-dimension vectors.",
+    "Mistral tested it on 37 benchmarks against 14 open-weight encoders of up to 4B parameters. It reports the best mean image retrieval score, 80.2% R@1, and admits some rivals lead on classification.",
+    "On XM3600 retrieval across 36 languages it scores 59.7 R@1, against 56.6 for MetaCLIP 2-bigG, according to Mistral.",
+    "Weights and inference code are on Hugging Face under Apache 2.0. The model can run on a single H100 or H200, on-premise or in a VPC.",
+    "Fine-tuning is sold through Mistral Forge via the sales team. The announcement gives no API pricing."
+   ],
+   "whyItMatters": "This French model is a permissively licensed embedder you can host yourself. It can power RAG or media search over images and video on your own infrastructure.",
+   "sources": [
+    {
+     "title": "Introducing Mistral Multimodal Embed",
+     "url": "https://mistral.ai/news/mistral-multimodal-embed/"
+    }
+   ],
+   "tags": [
+    "ai-models"
+   ],
+   "importance": 50,
+   "imageURL": "https://mistral.ai/cms-media/api/media/file/Social%20-%20Clipstral.png"
+  },
+  {
+   "id": "2026-11-30-nvdriver-rust-nvidia-kernel-driver",
+   "date": "2026-11-30",
+   "headline": "Nvdriver: an open-source Rust kernel driver that claims to replace Nvidia's own",
+   "short": "Nvdriver is an MIT-licensed Linux kernel driver for Nvidia GPUs, written in Rust. Its authors say unmodified CUDA, PyTorch and llama.cpp run on it. Only V100 cards have been tested on real hardware; other generations have been checked only in emulation.",
+   "keyPoints": [
+    "It is written in no_std Rust with a small C shim and builds a module meant as a drop-in replacement for Nvidia's proprietary kernel driver. It is MIT-licensed.",
+    "The README reports that a 77-test CUDA parity suite passes, using libcuda, PyTorch, cuDNN, NCCL and nvidia-smi, on eight V100-SXM2 GPUs.",
+    "Support for Maxwell through Blackwell is written but checked only with mocks and emulation. Display output has not been validated on real hardware, and Jetson boards are not supported.",
+    "The project's own V100 benchmarks show memory bandwidth rising from about 822 to 1,042 GB/s compared with Nvidia's 580 driver, mostly from higher HBM2 clocks.",
+    "It also claims to remove limits found in Nvidia's closed driver, such as NVENC session caps and vGPU licence checks. The repo includes reverse-engineering notes on Nvidia's 580 driver.",
+    "The project calls itself clean-room but does not explain its process. It has about 2.5k GitHub stars and is still at an early stage."
+   ],
+   "whyItMatters": "If it matures, Linux GPU servers would have an open, auditable alternative to Nvidia's driver for CUDA workloads. For now it is an experiment, not something to run in production.",
+   "sources": [
+    {
+     "title": "QuixiAI/nvdriver on GitHub",
+     "url": "https://github.com/QuixiAI/nvdriver"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50698903"
+    }
+   ],
+   "tags": [
+    "cloud-infra",
+    "languages"
+   ],
+   "importance": 45,
+   "imageURL": "https://opengraph.githubassets.com/ce4395c5a9cad442cb49cffd808b84f3fd72d071918dfae9307662b73ba69add/QuixiAI/nvdriver"
+  },
+  {
+   "id": "2026-11-30-openai-capability-limits-proposal",
+   "date": "2026-11-30",
+   "headline": "OpenAI proposes capability limits gated by safeguards, says it paused top-model training",
+   "short": "In a post signed by Sam Altman and Greg Brockman, OpenAI asks frontier labs to agree on common standards: limits on AI capability relative to humans, raised only once safeguards are proven. It also says it paused training of its most capable models in September for safety work.",
+   "keyPoints": [
+    "The post appeared on Nov 30, signed by Sam Altman, Greg Brockman and OpenAI. It sets out principles, not a detailed standard: there are no numeric thresholds and no enforcement mechanism.",
+    "It proposes limits on how far superintelligence may exceed human capability, to be relaxed as safety, security and alignment techniques improve.",
+    "Moving past each capability threshold would require showing that adequate safeguards are in place. Later thresholds would focus on whether models can be monitored.",
+    "OpenAI says the best basis for these thresholds is its own 'perplexity' measure, which it calls its closest proxy for model IQ. It promises to publish its progress on that measure.",
+    "The company says it paused training and evaluation of its most capable models in September to do safety and security work.",
+    "The proposal is addressed to frontier labs. It does not explicitly ask for legislation."
+   ],
+   "whyItMatters": "OpenAI is signalling that it may slow or gate its frontier releases, which would affect how fast new models arrive. The proposal only matters if other labs sign on.",
+   "sources": [
+    {
+     "title": "People must remain in control of the future",
+     "url": "https://openai.com/index/people-must-remain-in-control-of-the-future"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50704063"
+    }
+   ],
+   "tags": [
+    "ai-industry",
+    "regulation"
+   ],
+   "importance": 40,
+   "imageURL": null
   },
   {
    "id": "2026-11-29-cryptography-incident-review-group",
@@ -102,5 +269,5 @@
    "imageURL": "https://techcrunch.com/wp-content/uploads/2026/09/GettyImages-2294192768.jpg?resize=1200,798"
   }
  ],
- "generatedAt": "2026-11-30T07:12:33.884170+00:00"
+ "generatedAt": "2026-12-01T09:09:36.339557+00:00"
 }
