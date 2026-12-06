@@ -2,6 +2,178 @@
  "version": 1,
  "items": [
   {
+   "id": "2026-12-05-anthropic-openai-joint-cryptography-statement",
+   "date": "2026-12-05",
+   "headline": "Anthropic and OpenAI confirm their models found weaknesses in internet cryptography",
+   "short": "In a joint statement, Anthropic and OpenAI say their researchers each found weaknesses in some of the cryptography that protects the internet while testing unreleased models. They say NIST's post-quantum standards are not affected, and both will move their own systems to post-quantum cryptography in the first half of 2027.",
+   "keyPoints": [
+    "Researchers at the two companies found the weaknesses separately while testing models that have not been released.",
+    "The statement says the flaws lie in the underlying mathematics and have always been there, and that they are not an immediate threat to the public.",
+    "Neither company names the affected algorithms, and they are not publishing their methods or when the discoveries were made.",
+    "Both companies reported the findings to the US government, which referred to them in an NSA announcement on December 2.",
+    "NIST's post-quantum standards are said to be unaffected because they rest on different mathematics, and both companies back the government's call to migrate faster.",
+    "Anthropic and OpenAI are bringing their own migration forward from several years away to the first half of 2027, with critical systems finishing earlier.",
+    "The statement says the findings are unrelated to Anthropic's recent lattice cryptography papers, and that both companies are adding safeguards so their models do not help build attacks on widely used cryptography."
+   ],
+   "whyItMatters": "Two frontier labs are confirming in writing that classical public-key cryptography has newly found weaknesses, and they are moving to post-quantum algorithms on a timeline of months. Backend teams should start listing where they rely on elliptic-curve keys and plan their own move to post-quantum algorithms.",
+   "sources": [
+    {
+     "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+     "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+    },
+    {
+     "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+     "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
+    },
+    {
+     "title": "Quoting Joint statement from OpenAI and Anthropic",
+     "url": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50775641"
+    }
+   ],
+   "tags": [
+    "security",
+    "ai-industry"
+   ],
+   "importance": 92,
+   "imageURL": "https://assets.claude.com/6d4a0d28992ade92d6fa63646fd9c9d318245c6c.jpg"
+  },
+  {
+   "id": "2026-12-04-qwen4-35b-a3b-open-weights",
+   "date": "2026-12-04",
+   "headline": "Alibaba releases Qwen4-35B-A3B, an Apache-licensed MoE model with 1M-token context",
+   "short": "The first open-weight Qwen4 model is out on Hugging Face under Apache 2.0. It is a mixture-of-experts model with 35B total parameters, of which 3B are active, and it accepts image and video input with a native context of about one million tokens.",
+   "keyPoints": [
+    "The model has 35B total parameters, 3B active per token, plus 20B n-gram embedding parameters and a 2B multi-token-prediction layer.",
+    "It alternates Gated DeltaNet linear attention with Qwen Sparse Attention layers, each followed by a 256-expert MoE block that activates 8 routed experts and 1 shared expert per token.",
+    "The native context length is 1,048,576 tokens, and the model takes images and video as well as text.",
+    "It is released under the Apache 2.0 licence and runs in vLLM, SGLang and Transformers, and the model card also mentions llama.cpp and Ollama.",
+    "Community-run results on the card include 86.9 on GPQA Diamond and 61.8 on Deep SWE.",
+    "The card names Qwen4-Max as the flagship model, served through Qwen Cloud, and says more open Qwen4 models are on the way."
+   ],
+   "whyItMatters": "A permissively licensed model with only 3B active parameters and a 1M-token context can run on modest hardware. That makes it a strong candidate for self-hosted coding and agent workloads.",
+   "sources": [
+    {
+     "title": "Qwen/Qwen4-35B-A3B on Hugging Face",
+     "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    {
+     "title": "TLDR AI: Qwen 4, Cognition hits $78B, Anthropic's honeytokens",
+     "url": "https://tldr.tech/ai/2026-12-04"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50755448"
+    }
+   ],
+   "tags": [
+    "ai-models"
+   ],
+   "importance": 78,
+   "imageURL": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/Qwen/Qwen4-35B-A3B.png"
+  },
+  {
+   "id": "2026-12-04-anthropic-pretraining-curve-pacing-frontier",
+   "date": "2026-12-04",
+   "headline": "Anthropic publishes its pretraining loss curve and argues loss is a poor pacing limit",
+   "short": "Anthropic's chief science officer Jared Kaplan answered OpenAI's proposal to cap frontier progress using pretraining loss. Anthropic published its own loss curve and argued that capability measures would be a better basis for shared limits.",
+   "keyPoints": [
+    "The post responds to OpenAI chief scientist Jakub Pachocki, who proposed that labs use pretraining loss as a shared measure for common limits.",
+    "Anthropic shows that Claude 3.5, 3.6 and 3.7 Sonnet had almost the same pretraining loss but internal capability scores of 130, 133 and 140.",
+    "It argues that loss misses gains from reinforcement learning, can be gamed, and that a cap on loss could push labs toward more RL.",
+    "The post says most Claude models released this year used less than 1e26 FLOPs of training compute.",
+    "As alternatives, Anthropic proposes tracking overall capability, the ability to evade monitors, and how much AI speeds up AI research, plus embedded external evaluators."
+   ],
+   "whyItMatters": "Anthropic and OpenAI are now openly negotiating how to pace frontier models. Whatever metric they settle on could shape how quickly new models, and the coding tools built on them, reach developers.",
+   "sources": [
+    {
+     "title": "Measuring model capabilities for pacing the frontier",
+     "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+    },
+    {
+     "title": "[AINews] Anthropic joins OpenAI and MAI to shows its Pretraining Curve",
+     "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50765700"
+    }
+   ],
+   "tags": [
+    "ai-industry"
+   ],
+   "importance": 50,
+   "imageURL": "https://assets.claude.com/c8b5af0023e406e9fb7799cef1d0662606879353.png"
+  },
+  {
+   "id": "2026-12-03-chrome-distrusts-p256-certificate-authorities",
+   "date": "2026-12-03",
+   "headline": "Chrome will stop trusting P-256 certificate authorities on March 15, 2027",
+   "short": "Google says Chrome will stop trusting certificate authority keys that use ECDSA P-256 from March 15, 2027. Sites whose certificates chain to such a CA will show a full-page warning, so their operators must get replacement certificates before then.",
+   "keyPoints": [
+    "Chrome's security team announced on December 3 that it will distrust certificate authority keys based on ECDSA P-256 (secp256r1).",
+    "From March 15, 2027, visitors to sites whose TLS chain includes such a CA will see a full-page interstitial warning.",
+    "Affected operators need a new certificate from a CA that does not use P-256, and Google suggests choosing one that is CNSA 1.0 compliant.",
+    "Google also encourages operators to move their own server keys off P-256 and to enable hybrid X25519MLKEM768 key agreement.",
+    "Chrome plans to support Merkle Tree Certificates for post-quantum authentication, with availability through CAs expected very early in 2027.",
+    "Google says it has contacted every CA that uses affected keys."
+   ],
+   "whyItMatters": "Any backend serving HTTPS through a certificate chain that includes a P-256 CA has a firm deadline about three months away. Check your certificate chains now and plan the reissue with your CA or hosting provider.",
+   "sources": [
+    {
+     "title": "Keeping HTTPS Connections Safe in Chrome",
+     "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50756729"
+    }
+   ],
+   "tags": [
+    "security",
+    "cloud-infra"
+   ],
+   "importance": 85,
+   "imageURL": "https://blog.google/static/blogv2/images/google-1000x1000.png?version=pr20261202-2024"
+  },
+  {
+   "id": "2026-12-03-openssh-default-key-ecdsa-p384",
+   "date": "2026-12-03",
+   "headline": "OpenSSH switches ssh-keygen's default key type from Ed25519 to ECDSA P-384",
+   "short": "A commit in OpenSSH's development tree changes the key type ssh-keygen generates by default from Ed25519 to ECDSA on the NIST P-384 curve. The commit gives no reason, but it lands in the same week that Chrome and US agencies pushed away from 256-bit elliptic curves.",
+   "keyPoints": [
+    "The change touches one file, ssh-keygen.c, and sets the default key type to ECDSA instead of Ed25519.",
+    "The default ECDSA key size goes from 256 to 384 bits, which matches the NIST P-384 curve.",
+    "The RSA default of 3072 bits is unchanged.",
+    "The OpenBSD revision in the diff is dated December 3, 2026, and the commit message gives no reason for the change.",
+    "This is a change in the development tree, not yet part of a tagged OpenSSH release."
+   ],
+   "whyItMatters": "Ed25519 has been the default SSH key for years. Moving away from it suggests OpenSSH's maintainers now see 256-bit curves as risky, so it is worth checking which key types your servers, CI runners and Git hosts accept.",
+   "sources": [
+    {
+     "title": "upstream: switch default key type generated to ECDSA NISTP384",
+     "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8"
+    },
+    {
+     "title": "How to find and upgrade SSH and PGP keys using P-256, ED25519, and Curve25519",
+     "url": "https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50772977"
+    }
+   ],
+   "tags": [
+    "security",
+    "dev-tools"
+   ],
+   "importance": 62,
+   "imageURL": "https://opengraph.githubassets.com/d56e23d470abcdd8daf4f01d75a0b1e6abfb5b078bf445023dfdb45da1b868c7/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8"
+  },
+  {
    "id": "2026-11-30-anthropic-lattice-cryptanalysis-papers",
    "date": "2026-11-30",
    "headline": "Anthropic releases AI-found quantum lattice attack; experts say ML-KEM is not broken",
@@ -269,5 +441,5 @@
    "imageURL": "https://techcrunch.com/wp-content/uploads/2026/09/GettyImages-2294192768.jpg?resize=1200,798"
   }
  ],
- "generatedAt": "2026-12-01T09:09:36.339557+00:00"
+ "generatedAt": "2026-12-06T13:04:40.267355+00:00"
 }
