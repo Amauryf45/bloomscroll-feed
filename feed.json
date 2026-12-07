@@ -2,6 +2,36 @@
  "version": 1,
  "items": [
   {
+   "id": "2026-12-06-microsoft-mai-transcribe-2-5",
+   "date": "2026-12-06",
+   "headline": "Microsoft AI announces MAI Transcribe 2.5, a cloud-only speech recognition model",
+   "short": "Microsoft AI has announced MAI Transcribe 2.5, a speech-to-text model. The announcement page could not be read for this summary, so the details below come from the Hacker News discussion and are commenters' reports, not confirmed figures.",
+   "keyPoints": [
+    "Microsoft AI published the announcement under the title \"MAI Transcribe 2.5: The new frontier of speech recognition\".",
+    "A commenter quotes the announcement as claiming the model processes an hour of audio in under 6 seconds.",
+    "One user reports that a 24-minute MP3 was transcribed in about 20 seconds on Microsoft's playground.",
+    "A commenter says the model is cloud only, available through Foundry, OpenRouter and Vercel AI Gateway, and that the announcement mentions no open weights.",
+    "A commenter says the $0.10 per hour price is promotional until 31 December and that Azure's retail price API lists $0.54 per hour.",
+    "One user's informal test on short clips gave 78% correct against 69% for gpt-4o-mini-transcribe."
+   ],
+   "whyItMatters": "If the speed and price hold up, this is a cheap hosted option for transcription in a backend, but there are no weights to self-host and the regular price is unclear. Check the announcement itself before relying on any of these numbers.",
+   "sources": [
+    {
+     "title": "MAI Transcribe 2.5: The new frontier of speech recognition",
+     "url": "https://microsoft.ai/news/mai-transcribe-2-5/"
+    },
+    {
+     "title": "MAI Transcribe 2.5: The new frontier of speech recognition (Hacker News)",
+     "url": "https://news.ycombinator.com/item?id=50780836"
+    }
+   ],
+   "tags": [
+    "ai-models"
+   ],
+   "importance": 42,
+   "imageURL": "https://microsoft.ai/wp-content/uploads/2026/12/Transcribe_2.5_Header_2.jpg"
+  },
+  {
    "id": "2026-12-05-anthropic-openai-joint-cryptography-statement",
    "date": "2026-12-05",
    "headline": "Anthropic and OpenAI confirm their models found weaknesses in internet cryptography",
@@ -40,6 +70,102 @@
    ],
    "importance": 92,
    "imageURL": "https://assets.claude.com/6d4a0d28992ade92d6fa63646fd9c9d318245c6c.jpg"
+  },
+  {
+   "id": "2026-12-05-openssh-composite-mldsa87-p384",
+   "date": "2026-12-05",
+   "headline": "OpenSSH adds a hybrid post-quantum signature key type, ML-DSA-87 with ECDSA P-384",
+   "short": "OpenSSH has merged support for composite ML-DSA-87 / ECDSA P-384 keys and certificates, following an IETF draft. The commit message says the new type is not yet enabled by default.",
+   "keyPoints": [
+    "The commit, authored by djm@openbsd.org and dated 5 December 2026, is titled \"Add support for composite ML-DSA 87 / ECDSA p384\".",
+    "The signatures follow draft-ietf-sshm-composite-sigs-01 and use the wire name ssh-mldsa87-p384.",
+    "A matching certificate type, ssh-mldsa87-p384-cert, is added alongside the plain key type.",
+    "Keys of the new type are generated with ssh-keygen -t mldsa87-p384.",
+    "The commit message states that the key type is not yet enabled by default.",
+    "The change touches 19 files, including ssh-keygen, ssh-add, ssh-keyscan, sshd and the client and server configuration code.",
+    "Hacker News commenters report that current hardware keys cannot do post-quantum signatures and that gpg-agent does not support hybrid keys; these are commenters' claims, not project statements."
+   ],
+   "whyItMatters": "This is the first post-quantum signature option for SSH host and user keys, coming two days after the default key type moved to ECDSA P-384. Expect to plan a key rotation for servers, CI and Git access once it ships in a release, and to check that agents and hardware tokens can handle it.",
+   "sources": [
+    {
+     "title": "upstream: Add support for composite ML-DSA 87 / ECDSA p384 (openssh-portable commit)",
+     "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94"
+    },
+    {
+     "title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384 (Hacker News)",
+     "url": "https://news.ycombinator.com/item?id=50781297"
+    }
+   ],
+   "tags": [
+    "security",
+    "dev-tools"
+   ],
+   "importance": 62,
+   "imageURL": "https://opengraph.githubassets.com/86c7547bd948f2cb48bb98652a42f0a022d83b914a3492fc361060a1d9d50c54/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94"
+  },
+  {
+   "id": "2026-12-05-mistral-vibe-replaces-le-chat",
+   "date": "2026-12-05",
+   "headline": "Mistral folds Le Chat into Vibe, one assistant and coding agent for work and code",
+   "short": "Mistral now presents Vibe as a single product covering its chat assistant (formerly Le Chat) and its coding agent. Existing Le Chat conversations, settings and plans carry over. The product page gives no announcement date or version number.",
+   "keyPoints": [
+    "Mistral's product page says Le Chat is now Vibe, combining \"Vibe for work\" and \"Vibe for code\" in one product.",
+    "Existing conversations, settings and plans carry over from Le Chat.",
+    "The coding agent installs as a CLI and also runs in VS Code, JetBrains and Zed through ACP.",
+    "Remote agents can run coding tasks, and a session can be brought back to the CLI to continue locally.",
+    "Vibe offers connectors to more than 100 tools, including GitHub, Jira and Slack, and states full MCP compatibility.",
+    "Pricing is a free tier, Pro at $14.99 per month, Team at $24.99 per user per month, and Enterprise on request with on-premises or private cloud deployment.",
+    "The page does not state which model powers Vibe, its context window or any benchmark results."
+   ],
+   "whyItMatters": "The main French AI lab now has one product competing directly with Claude Code, Cursor and Copilot, with MCP and ACP support and an on-premises option. It is a credible European alternative to evaluate, though the page gives no performance figures to compare.",
+   "sources": [
+    {
+     "title": "Mistral Vibe: The coding agent for chonky codebases",
+     "url": "https://mistral.ai/products/vibe/"
+    },
+    {
+     "title": "Mistral Vibe: The coding agent for chonky codebases (Hacker News)",
+     "url": "https://news.ycombinator.com/item?id=50774578"
+    }
+   ],
+   "tags": [
+    "ai-agents",
+    "dev-tools"
+   ],
+   "importance": 60,
+   "imageURL": "https://mistral.ai/cms-media/api/media/file/cover-mistral-sovereign%20copie.webp"
+  },
+  {
+   "id": "2026-12-05-microsoft-research-freehand-agent-harness",
+   "date": "2026-12-05",
+   "headline": "Microsoft Research releases Freehand, a minimal agent harness built around one bash tool",
+   "short": "Freehand gives the model a shell, a memory it manages itself and a cost meter, and little else. Its authors report higher scores and lower cost than mainstream harnesses with frontier models. With lower-tier models, the vendors' own harnesses still do better.",
+   "keyPoints": [
+    "Freehand uses a prompt of about 200 words that only describes how the runtime works, a single bash tool with timeouts set by the model, and a history file the model can prune itself.",
+    "The authors contrast it with Codex, Claude Code, Gemini CLI and OpenCode, which use detailed prompts, 20 or more preset tools and automatic compaction at fixed thresholds.",
+    "Across 5 domains and 3 frontier model families, the project page reports the highest score and the lowest cost in all 11 settings tested.",
+    "Compared with first-party harnesses, the reported average is 5.1 points higher at 49% lower cost.",
+    "With lower-tier models the result reverses: the first-party harness leads Freehand by 5.1 to 6.7 points.",
+    "The work comes from Microsoft Research Asia with Xi'an Jiaotong, Zhejiang and Fudan universities, with a paper (arXiv:2612.02442) and a code repository at github.com/microsoft/FreeHand.",
+    "The project page does not state a licence, and all figures are the authors' own."
+   ],
+   "whyItMatters": "If the results hold, much of the scaffolding in today's coding agents is unnecessary with frontier models and costs money. It is worth reading before building or tuning your own agent setup.",
+   "sources": [
+    {
+     "title": "Freehand project page (Microsoft Research)",
+     "url": "https://microsoft.github.io/FreeHand/"
+    },
+    {
+     "title": "FreeHand (Hacker News)",
+     "url": "https://news.ycombinator.com/item?id=50770612"
+    }
+   ],
+   "tags": [
+    "ai-agents",
+    "dev-tools"
+   ],
+   "importance": 50,
+   "imageURL": "https://microsoft.github.io/FreeHand/social-preview.png"
   },
   {
    "id": "2026-12-04-qwen4-35b-a3b-open-weights",
@@ -441,5 +567,5 @@
    "imageURL": "https://techcrunch.com/wp-content/uploads/2026/09/GettyImages-2294192768.jpg?resize=1200,798"
   }
  ],
- "generatedAt": "2026-12-06T13:04:40.267355+00:00"
+ "generatedAt": "2026-12-07T06:38:10.967835+00:00"
 }
