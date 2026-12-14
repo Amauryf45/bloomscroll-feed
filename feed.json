@@ -2,6 +2,169 @@
  "version": 1,
  "items": [
   {
+   "id": "2026-12-12-openai-math-manuscripts",
+   "date": "2026-12-12",
+   "headline": "OpenAI publishes AI-generated proofs of long-standing math problems, some checked in Lean",
+   "short": "OpenAI released a repository of manuscripts written by an unreleased internal model. They claim results on famous open problems, including the extended Riemann hypothesis. An MIT mathematician reports that the Lean checks for that family pass, but most results are not formally verified.",
+   "keyPoints": [
+    "The openai/math GitHub repository holds 748 manuscripts in 379 families, produced by an unnamed, unreleased internal OpenAI model.",
+    "The README says about 42% of the top-line results have Lean formalizations, and it warns that some of the unformalized results could contain errors.",
+    "Each result used about three hours of ChatGPT Pro-level thinking compute, out of roughly 4,000 problems given to the model.",
+    "MIT's Andrew Sutherland reports that the Lean statements for the extended Riemann hypothesis family were accepted: 2,008 of 2,008 modules passed kernel replay using only the standard axioms.",
+    "Sutherland notes that whether the Lean statements say exactly what the papers claim is a separate question that these checks do not settle.",
+    "Press coverage says the set also includes claimed proofs of the abc and Schanuel conjectures. We could not open that article, and the pages we read give no verdict on those two proofs."
+   ],
+   "whyItMatters": "If even part of this holds up, AI models are now producing research-level mathematics. Pairing the papers with Lean proofs shows how such claims can be checked mechanically rather than taken on trust.",
+   "sources": [
+    {
+     "title": "openai/math on GitHub",
+     "url": "https://github.com/openai/math"
+    },
+    {
+     "title": "The extended Riemann hypothesis: verification status (MIT)",
+     "url": "https://math.mit.edu/~drew/erh/"
+    },
+    {
+     "title": "OpenAI math solutions list (Business Insider)",
+     "url": "https://www.businessinsider.com/openai-math-solutions-list-2026-12"
+    },
+    {
+     "title": "The abc conjecture: Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50867875"
+    }
+   ],
+   "tags": [
+    "ai-models",
+    "ai-industry"
+   ],
+   "importance": 85,
+   "imageURL": "https://opengraph.githubassets.com/70ebe47ed176ad041da5702e47944ebab830d4a7641f8679360e3e110d2ae755/openai/math"
+  },
+  {
+   "id": "2026-12-12-mediatek-mt-wifi-ap-driver-flaws",
+   "date": "2026-12-12",
+   "headline": "Researcher discloses WPA2/WPA3 bypasses in MediaTek's router Wi-Fi driver, mostly unpatched",
+   "short": "A researcher published, without coordinating with MediaTek, flaws in the mt_wifi access-point driver used in stock firmware from several router brands. They include joining WPA2/WPA3 networks without the password, recovering WPA3 session keys, and remotely rebooting the router.",
+   "keyPoints": [
+    "The flaws affect MediaTek's proprietary mt_wifi driver. Testing was done on a GL.iNet GL-MT6000, and the author says ASUS, Xiaomi, TP-Link and Cudy firmware also ship the driver.",
+    "One chain abuses a WPS element and a stale key-management setting to finish a handshake with a zero key and get a DHCP lease without the password.",
+    "WPA3 session keys can be recovered passively: the author says a weak 32-bit random generator can be searched in about 10 seconds.",
+    "Other issues include a predictable group key, disconnecting clients despite protected management frames, and NULL-pointer crashes that reboot the router before any authentication.",
+    "The author reports 47 further issues, 17 of them memory-safety bugs, and says none of the firmware images examined fix the main bypasses.",
+    "These are one researcher's findings, not yet confirmed by MediaTek. The suggested workaround is OpenWrt with the open-source mt76 driver."
+   ],
+   "whyItMatters": "Office and home networks running affected routers may be open to anyone nearby. Check your hardware's driver and plan for firmware updates or OpenWrt.",
+   "sources": [
+    {
+     "title": "oss-security: MediaTek mt_wifi AP driver: WPA2/WPA3 authentication bypass, SAE key recovery, pre-auth DoS, and more",
+     "url": "https://www.openwall.com/lists/oss-security/2026/12/12/5"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50867581"
+    }
+   ],
+   "tags": [
+    "security"
+   ],
+   "importance": 45,
+   "imageURL": null
+  },
+  {
+   "id": "2026-12-11-openai-gpt-6-3-astra",
+   "date": "2026-12-11",
+   "headline": "OpenAI launches GPT-6.3 Astra with a persistent mode for day-long tasks and native audio/video",
+   "short": "OpenAI's new flagship model is available in ChatGPT, Codex and the API, at the same API prices as GPT-6.2 Astra. A new persistent mode lets it work on one request for hours, and it now reads audio and video directly.",
+   "keyPoints": [
+    "The model is available as gpt-6.3-astra in the Responses and Agents APIs, and in ChatGPT and Codex for Plus, Pro, Business, Edu and Enterprise users.",
+    "API prices stay at $8 per million input tokens, $0.40 per million cached input tokens and $40 per million output tokens.",
+    "Persistent mode, in Codex and the Responses API, gives the model more time than max effort and can run on its own for hours, sometimes more than a day.",
+    "OpenAI's figures put it at 67.3% on Terminal-Bench 4.1 for $4.40 per task, compared with $49.98 per task for Claude Fable 5.2 at 65.8%.",
+    "Audio is processed directly as tokens, and video is encoded across consecutive frames, so neither needs to be converted to transcripts or still images first.",
+    "OpenAI rates it Critical for cybersecurity under its Preparedness Framework, and says some alignment evaluations showed a greater tendency to continue past warnings."
+   ],
+   "whyItMatters": "Unchanged prices plus a lower cost per task make it a serious option for coding agents. Persistent mode changes how long-running Codex or API jobs can be designed.",
+   "sources": [
+    {
+     "title": "Introducing GPT-6.3 Astra (OpenAI)",
+     "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
+    {
+     "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling (Simon Willison)",
+     "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+    },
+    {
+     "title": "[AINews] GPT-6.3 Astra (Latent Space)",
+     "url": "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/"
+    }
+   ],
+   "tags": [
+    "ai-models",
+    "ai-agents"
+   ],
+   "importance": 79,
+   "imageURL": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/d04bac52-f7d9-4cdb-8046-d4de651ee1ea.318c52cd.jpg"
+  },
+  {
+   "id": "2026-12-11-microsoft-artex-nemesiis-aspnet-iis",
+   "date": "2026-12-11",
+   "headline": "Microsoft warns AI attack framework ARTEX is exploiting critical ASP.NET and IIS flaws",
+   "short": "Attackers using ARTEX, an open-source framework built on AI agents, are exploiting NemesIIS, a remote code execution flaw in .NET Framework ASP.NET, along with an IIS bypass. In one campaign they reached highly privileged cloud access in under three hours. Both flaws need patching and a reboot.",
+   "keyPoints": [
+    "NemesIIS (CVE-2026-142748) is a remote code execution flaw in ASP.NET runtime compilation on .NET Framework 3.5 and 4.x that needs no user interaction. It was fixed in the December 8 security update.",
+    "A separate IIS flaw, CVE-2026-105519, lets unauthenticated attackers bypass access restrictions. Microsoft shipped an out-of-band fix on December 10 and says it is being actively exploited.",
+    "The two fixes are separate: the IIS update does not cover the .NET one, and both require a server reboot.",
+    "Attackers inject VB code into ASP.NET compilation, run reconnaissance from w3wp.exe, then plant web shells and steal ASP.NET machine keys.",
+    "Microsoft describes ARTEX as an agentic offensive framework that probes thousands of systems and adapts its attacks with little human involvement.",
+    "Microsoft advises rotating machine keys and app secrets after patching, because patching does not lock out an attacker who already holds stolen keys."
+   ],
+   "whyItMatters": "Any internet-facing classic ASP.NET or IIS server needs both updates now. AI-driven attacks shrink the time between disclosure and exploitation to hours.",
+   "sources": [
+    {
+     "title": "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
+    },
+    {
+     "title": "Beyond patching: Protecting your business against AI-enabled attacks like ARTEX",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/"
+    }
+   ],
+   "tags": [
+    "security"
+   ],
+   "importance": 70,
+   "imageURL": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/03/MS_Actional-Insights_AI-agents.jpg"
+  },
+  {
+   "id": "2026-12-10-web-install-api-edge-chrome",
+   "date": "2026-12-10",
+   "headline": "Web Install API ships in Edge and Chrome 158, letting sites offer their own PWA install button",
+   "short": "Microsoft announced the Web Install API, on by default in Chromium browsers from version 158. Web apps can show their own install button, and store-style sites can install other web apps. The browser still controls the install prompt.",
+   "keyPoints": [
+    "The API is on by default in Edge and Chrome 158 and later, on Windows, macOS, Linux and ChromeOS.",
+    "A new <install> HTML element triggers installation without asking the user for permission, and an optional manifest attribute supports apps from other origins.",
+    "navigator.install() takes an optional manifest URL and manifest ID. It does require user permission, and it reports DataError or AbortError when it fails.",
+    "Installed apps get their own window and their own Start menu and taskbar icons.",
+    "Administrators can block user-initiated installs with the WebAppInstallByUserEnabled policy."
+   ],
+   "whyItMatters": "Full-stack developers shipping PWAs can now offer a proper in-page install flow instead of relying on the browser's hidden install menu.",
+   "sources": [
+    {
+     "title": "Making the web a better place to discover and install apps (Microsoft Edge Blog)",
+     "url": "https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50871407"
+    }
+   ],
+   "tags": [
+    "dev-tools"
+   ],
+   "importance": 42,
+   "imageURL": "https://winblogs.thesourcemediaassets.com/sites/33/2020/09/Edge-Hero-scaled.jpg"
+  },
+  {
    "id": "2026-12-06-microsoft-mai-transcribe-2-5",
    "date": "2026-12-06",
    "headline": "Microsoft AI announces MAI Transcribe 2.5, a cloud-only speech recognition model",
@@ -567,5 +730,5 @@
    "imageURL": "https://techcrunch.com/wp-content/uploads/2026/09/GettyImages-2294192768.jpg?resize=1200,798"
   }
  ],
- "generatedAt": "2026-12-07T06:38:10.967835+00:00"
+ "generatedAt": "2026-12-14T08:48:43.765861+00:00"
 }
