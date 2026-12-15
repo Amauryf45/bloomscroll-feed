@@ -2,6 +2,275 @@
  "version": 1,
  "items": [
   {
+   "id": "2026-12-15-anthropic-scaling-internal-agents",
+   "date": "2026-12-15",
+   "headline": "Anthropic says about 43,000 internal agents now work alongside its 5,300 staff",
+   "short": "An Anthropic Institute report measures how agents are used inside the company. About 43,000 ran at once in October, and 72% of them worked in teams of ten or more. It also reports failures, such as code that lasts less well than human code.",
+   "keyPoints": [
+    "The most-used internal platform ran about 43,000 agents at a time in October, up from about 30,000 in August.",
+    "The share of agents in teams of ten or more rose from 1% in March to 72% in October.",
+    "About 70% of agent output tokens in October went to tasks a person would need a workweek or more to do, against about 4% in March.",
+    "Roughly a third of agent output tokens were spent on agents checking their own and each other's work.",
+    "About 75% of agent-written changes were still largely in place a month later, compared with 85% for human-written code.",
+    "One agent team asked another agent for permission 61,435 times in a single day for routine requests.",
+    "Each agent has a traceable identity, runs code in sandboxes that administrators can cut off, and sits behind a gateway that blocks outbound traffic by default."
+   ],
+   "whyItMatters": "It is rare first-hand data on running agent teams at scale, with numbers on review cost, code durability and the controls needed. The figures are Anthropic's own and have not been independently checked.",
+   "sources": [
+    {
+     "title": "Evidence from scaling agents at Anthropic",
+     "url": "https://www.anthropic.com/institute/scaling-agents"
+    }
+   ],
+   "tags": [
+    "ai-agents",
+    "ai-industry"
+   ],
+   "importance": 60,
+   "imageURL": "https://assets.claude.com/9341cab71ae66992d47c072afcb355570a4ad140.jpg"
+  },
+  {
+   "id": "2026-12-14-openai-skydive-realtime-computer-use",
+   "date": "2026-12-14",
+   "headline": "OpenAI launches Skydive, real-time computer use for the Mac, not yet in the EU",
+   "short": "Skydive lets ChatGPT see a Mac screen and click, type and navigate while the user watches and redirects it by voice or text. OpenAI says it is over 10 times faster than its previous computer use. Pro users in the EEA, UK and Switzerland are excluded for now.",
+   "keyPoints": [
+    "Skydive runs in the ChatGPT desktop app for macOS, and OpenAI says Windows support is coming soon.",
+    "OpenAI reports response times 17 times faster in the Default tier and 26 times faster in the Fastest tier than existing computer use on GPT-6.1 Terra.",
+    "On OSWorld 2.1 it takes about 2 minutes per task against 11 minutes before, with similar accuracy.",
+    "It is rolling out to all Pro users outside the EEA, Switzerland and the UK, and to Business Premium users worldwide.",
+    "Usage draws on existing ChatGPT and Codex limits: a full weekly allowance gives 5 hours on Pro 100, 10 on Pro 200 and 25 on Pro 500 at Default speed.",
+    "Real-time safeguards can block a response or stop an action, and Skydive pauses for review before steps such as sending a message or permanently deleting files.",
+    "OpenAI says it does not store screen video or microphone audio, but may keep a transcript, a text summary of the screen and an action record when safety checks flag a concern."
+   ],
+   "whyItMatters": "Computer use at near-human speed makes desktop agents practical for real work, but you cannot try it from France on a Pro plan yet. The announcement does not mention API access.",
+   "sources": [
+    {
+     "title": "Meet Skydive",
+     "url": "https://openai.com/index/meet-skydive"
+    },
+    {
+     "title": "[AINews] OpenAI's Skydive makes for 10x-26x faster Realtime Computer Use",
+     "url": "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/"
+    },
+    {
+     "title": "Skydive (Hacker News discussion)",
+     "url": "https://news.ycombinator.com/item?id=50895017"
+    }
+   ],
+   "tags": [
+    "ai-agents",
+    "ai-models"
+   ],
+   "importance": 90,
+   "imageURL": "https://latent.space/og/card/post/ainews-template-substack-style-6ccd999f58f86e89/11881c3d9ce1a3fe8d1413daa3d11c39b3861f589a37af9472d3c80180f95590.png"
+  },
+  {
+   "id": "2026-12-14-deepseek-v4-1-flash-1214",
+   "date": "2026-12-14",
+   "headline": "DeepSeek ships V4.1-Flash-1214 with open weights, stronger agents and computer use",
+   "short": "DeepSeek updated its V4.1 Flash model across web, app and API, and published the weights. The release targets long agent tasks, background computer use and parallel tool calls. API pricing and the `deepseek-flash` model name are unchanged.",
+   "keyPoints": [
+    "The `deepseek-flash` API name now points to V4.1-Flash-1214, with no change to how the API is called.",
+    "DeepSeek says pricing is unchanged, though the announcement gives no figures.",
+    "Weights are listed for download on Hugging Face and ModelScope.",
+    "DeepSeek reports 61.1 on Terminal Bench 4.1 and 83.3 on OSWorld V2.1, the latter measured on an offline 82-question subset.",
+    "The coding-agent scores were run inside the Claude Code framework, and computer use is said to work in DeepSeek Harness, Codex, Claude Code and OpenCode.",
+    "DeepSeek says the model was trained on Nvidia GPUs together with Huawei Ascend 950DT chips.",
+    "DeepSeek itself says the model matches open models several times its size but still trails the top overseas models."
+   ],
+   "whyItMatters": "It is a cheap, open-weight model you can plug into the coding agents you already use, including for computer use. The benchmark numbers are the vendor's own and the comparison table is only published as an image.",
+   "sources": [
+    {
+     "title": "DeepSeek API changelog (in Chinese)",
+     "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+    },
+    {
+     "title": "DeepSeek-V4.1-Flash-1214 release note (in Chinese)",
+     "url": "https://api-docs.deepseek.com/zh-cn/news/news261214/"
+    },
+    {
+     "title": "DeepSeek-v4.1-Flash-1214 (Hacker News discussion)",
+     "url": "https://news.ycombinator.com/item?id=50889013"
+    },
+    {
+     "title": "DeepSeek v4.1 Flash 1214 on OpenRouter",
+     "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214"
+    }
+   ],
+   "tags": [
+    "ai-models",
+    "ai-agents"
+   ],
+   "importance": 80,
+   "imageURL": "https://api-docs.deepseek.com/zh-cn/img/deepseek-social-card.jpeg"
+  },
+  {
+   "id": "2026-12-14-google-gemini-agent-free",
+   "date": "2026-12-14",
+   "headline": "Google rolls out a free Gemini Agent in four countries, with no EU launch yet",
+   "short": "Google added an Agent tab to Gemini that watches the inbox and calendar and runs errands in the background at no cost. It starts in the US, Canada, Australia and South Korea. More countries are promised early next year, and no EU country is in the launch list.",
+   "keyPoints": [
+    "The agent keeps questions and delegated tasks in one continuous conversation and sends a morning rundown.",
+    "It flags items such as unpaid invoices and double-booked meetings.",
+    "It connects to Gmail, Calendar, Drive, Photos, Docs and Sheets, and can sign in to sites through Google Password Manager with the user's permission.",
+    "Web tasks run in isolated virtual machines on Google Cloud's Agent Compute Engine, and the user can watch progress or take over the screen.",
+    "Sending messages and completing purchases require a voice or one-tap confirmation.",
+    "It is available on Android, iOS, the web, macOS and Windows.",
+    "Google's post does not name the model behind the agent and gives no agent-specific usage limits."
+   ],
+   "whyItMatters": "A free agent offered to Gemini's whole user base sets the consumer baseline that other assistants will be compared with. You cannot use it in France yet, and the announcement mentions nothing for developers.",
+   "sources": [
+    {
+     "title": "Google blog: the new Gemini Agent",
+     "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+    },
+    {
+     "title": "Gemini Agent overview",
+     "url": "https://gemini.google/overview/agent/"
+    },
+    {
+     "title": "Gemini Agent (Hacker News discussion)",
+     "url": "https://news.ycombinator.com/item?id=50893169"
+    }
+   ],
+   "tags": [
+    "ai-agents"
+   ],
+   "importance": 72,
+   "imageURL": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/thumbnail_2784x1566_gemini-4-accelerating-sci.width-1300.png"
+  },
+  {
+   "id": "2026-12-14-hashicorp-hcp-terraform-suspension",
+   "date": "2026-12-14",
+   "headline": "HCP Terraform restored after a multi-day suspension tied to a security investigation",
+   "short": "HashiCorp says HCP Terraform is fully restored after a service suspension, with a security investigation still under way. It reviewed a possible exposure of release-signing keys and says it found no sign of compromise. Auto-apply is now off for every workspace.",
+   "keyPoints": [
+    "HashiCorp's status page says the service is fully restored, while the incident is still marked as Monitoring.",
+    "The page gives no root cause and no start time for the suspension.",
+    "HashiCorp says its investigation into exposure of the signing keys found no evidence they were compromised or exfiltrated.",
+    "It reports no unauthorized successful release-signing activity between December 4 and December 12, and says published releases were verified as authentic.",
+    "Auto-apply was disabled on all runs and workspaces, and customers must re-enable it themselves.",
+    "Audit log retention for Standard and Premium tiers was extended back to November 26, and that extension expires on December 28.",
+    "HashiCorp says it rotated cloud, service, source-control and cryptographic credentials, rebuilt hosting and deployment infrastructure, and removed all bots from its GitHub organization."
+   ],
+   "whyItMatters": "If you run Terraform through HCP, your pipelines stay paused until you turn auto-apply back on, and the extended audit logs are only available until December 28. Hacker News commenters put the downtime at about five days and suspect a breach, but HashiCorp has confirmed neither.",
+   "sources": [
+    {
+     "title": "HashiCorp status page",
+     "url": "https://status.hashicorp.com"
+    },
+    {
+     "title": "HashiCorp HCP Terraform is still down after the weekend (Hacker News discussion)",
+     "url": "https://news.ycombinator.com/item?id=50889233"
+    }
+   ],
+   "tags": [
+    "security",
+    "cloud-infra",
+    "dev-tools"
+   ],
+   "importance": 70,
+   "imageURL": "https://status.hashicorp.com/og-image.png"
+  },
+  {
+   "id": "2026-12-14-openai-no-full-recursive-self-improvement",
+   "date": "2026-12-14",
+   "headline": "OpenAI says it is not pursuing full recursive self-improvement",
+   "short": "In a post by its head of alignment, OpenAI says it will keep humans assessing AI research and deciding which results to adopt or scale. It accepts slower progress to preserve human understanding. The post sets no numeric thresholds or deadlines.",
+   "keyPoints": [
+    "OpenAI defines full recursive self-improvement as a closed loop where AI systems design, train and use successive models without human assessment.",
+    "It says automated experiments or synthetic-data generation within human-reviewed limits do not count as that loop, though they can still require pacing.",
+    "A human research owner must present the evidence and answer expert questions before a method goes into large-scale training.",
+    "Decisions to train or deploy the resulting systems must rest on safety cases that humans review critically.",
+    "OpenAI says it is developing quantitative metrics of researchers' understanding, and that turning them into concrete limits remains an open question.",
+    "The team previously named RSI is being renamed Research Intelligence.",
+    "The post calls for shared rules on pacing development across AI developers."
+   ],
+   "whyItMatters": "It is a public commitment from a frontier lab about how far it will automate its own research, following its capability-limits proposal of November 30. It is a statement of policy without measurable criteria, so it cannot yet be verified from outside.",
+   "sources": [
+    {
+     "title": "Preserving human understanding in the age of superintelligence",
+     "url": "https://openai.com/index/preserving-human-understanding"
+    }
+   ],
+   "tags": [
+    "ai-industry"
+   ],
+   "importance": 50,
+   "imageURL": null
+  },
+  {
+   "id": "2026-12-14-github-sponsors-payout-backlog",
+   "date": "2026-12-14",
+   "headline": "GitHub admits a manual review backlog delayed GitHub Sponsors payouts",
+   "short": "A maintainer documented months-long delays in GitHub Sponsors payouts affecting at least 13 developers. A GitHub employee replied on Hacker News that a backlog of manual reviews held up some payouts. GitHub says it is working through all pending reviews.",
+   "keyPoints": [
+    "The author says A$750 from his first sponsorship was withheld for 131 days in 2025.",
+    "He tracked more than A$5,553 that was unpaid or paid very late across at least 13 people, and believes the real total is far higher.",
+    "The cases he lists run from 2025 to November 2026.",
+    "A GitHub staff member said manual reviews meant to protect sponsors and maintainers had built up a backlog that delayed some payouts.",
+    "GitHub says the delay is unrelated to last week's bug with one-time sponsorship amounts.",
+    "GitHub says it is reviewing all pending cases, including maintainers who never contacted support, and is evaluating changes to prevent a repeat.",
+    "The author says GitHub has not answered his requests for a postmortem with numbers."
+   ],
+   "whyItMatters": "If you receive or rely on GitHub Sponsors income for open source work, payouts may be stuck in review without notice. The scale rests on one maintainer's tally, and GitHub has not published figures.",
+   "sources": [
+    {
+     "title": "GitHub Sponsors is still not paying thousands of dollars to open source devs",
+     "url": "https://tadhglewis.dev/github-sponsors-not-paid/"
+    },
+    {
+     "title": "GitHub staff reply on Hacker News",
+     "url": "https://news.ycombinator.com/item?id=50896370"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50888574"
+    }
+   ],
+   "tags": [
+    "dev-tools"
+   ],
+   "importance": 42,
+   "imageURL": null
+  },
+  {
+   "id": "2026-12-13-azure-storage-dns-outages",
+   "date": "2026-12-13",
+   "headline": "Azure suffers an 11-hour multi-region storage outage, then a West Europe DNS failure",
+   "short": "Azure Storage failed across several regions from the evening of December 13 until 04:30 UTC the next day. Hours later, an Azure DNS fault centred on West Europe hit Entra ID, Front Door and Microsoft 365 services. Microsoft has not linked the two incidents.",
+   "keyPoints": [
+    "The storage incident began at about 17:20 UTC on December 13 and was mitigated at 04:30 UTC on December 14.",
+    "Microsoft attributes it to the host agent crashing or failing to start, with signs of memory corruption whose origin is still being investigated.",
+    "Virtual machines and database services that depend on the affected storage clusters were also hit.",
+    "Microsoft said early in the incident that it found no evidence of a cybersecurity event.",
+    "The DNS incident ran from 10:55 to 16:00 UTC on December 14, primarily in West Europe.",
+    "Microsoft says DNS resolver backend nodes serving West Europe became unhealthy after reaching operational thresholds.",
+    "A preliminary review of the storage outage is promised within 72 hours of mitigation, and a review of the DNS incident generally within 14 days."
+   ],
+   "whyItMatters": "West Europe is a common region for European backends, and the DNS failure also took down identity services there. The promised post-incident reviews should show whether multi-region setups would have helped.",
+   "sources": [
+    {
+     "title": "Azure status history",
+     "url": "https://azure.status.microsoft/en-us/status/history/"
+    },
+    {
+     "title": "Global Azure Outage (Hacker News discussion)",
+     "url": "https://news.ycombinator.com/item?id=50880412"
+    },
+    {
+     "title": "Service Degradation on Microsoft 365 (Hacker News discussion)",
+     "url": "https://news.ycombinator.com/item?id=50891222"
+    }
+   ],
+   "tags": [
+    "cloud-infra"
+   ],
+   "importance": 62,
+   "imageURL": null
+  },
+  {
    "id": "2026-12-12-openai-math-manuscripts",
    "date": "2026-12-12",
    "headline": "OpenAI publishes AI-generated proofs of long-standing math problems, some checked in Lean",
@@ -730,5 +999,5 @@
    "imageURL": "https://techcrunch.com/wp-content/uploads/2026/09/GettyImages-2294192768.jpg?resize=1200,798"
   }
  ],
- "generatedAt": "2026-12-14T08:48:43.765861+00:00"
+ "generatedAt": "2026-12-15T15:20:42.012910+00:00"
 }
