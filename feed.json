@@ -2,6 +2,114 @@
  "version": 1,
  "items": [
   {
+   "id": "2026-12-15-ios-hotd0g-sandbox-escape-zero-day",
+   "date": "2026-12-15",
+   "headline": "Researcher publishes an unpatched iOS sandbox escape covering iOS 15.0 to 27.3 RC",
+   "short": "A researcher has published hotd0g, a sandbox escape they say works on iOS 15.0 to 27.3 RC and is still unpatched. They say they reported it to Apple on 24 July 2026 and that the report has not moved. Neither the repository nor the discussion quotes a response from Apple.",
+   "keyPoints": [
+    "The repository's README describes hotd0g as a sandbox escape for iOS 15.0 to 27.3 (RC) and calls it a zero-day.",
+    "The bug is in siriactionsd, in the XPC service com.apple.siri.VoiceShortcuts.xpc, where resolveBookmarkData:completion: skips the allowFileBookmarksAccess check that a sibling method performs.",
+    "The author chains it with a path traversal in PhotosFileProvider and an inode-based item accepted by LocalStorage.",
+    "The stated impact is read and write access to what the mobile user owns under /private/var/mobile/Containers, /private/var/mobile/Media and /private/var/mobile/Library.",
+    "The author says Keychain, TCC and live Health data are out of reach.",
+    "The author says they reported the bug on 24 July 2026, that a Fall 2026 fix estimate disappeared, and that at least two other people already hold the exploit.",
+    "The public repository contains a poc folder and a detailed write-up; all of this is the author's account, with no confirmation or patch from Apple on the pages read."
+   ],
+   "whyItMatters": "If the claim holds, any installed app could read and modify other apps' containers, so data your iPhone app stores on disk is not protected by the sandbox until Apple ships a fix. Secrets kept in the Keychain are described as unaffected.",
+   "sources": [
+    {
+     "title": "lostfnm/hotd0g",
+     "url": "https://github.com/lostfnm/hotd0g"
+    },
+    {
+     "title": "Researcher releases iOS zero-day after no response from Apple | Hacker News",
+     "url": "https://news.ycombinator.com/item?id=50906571"
+    }
+   ],
+   "tags": [
+    "security",
+    "apple-platform"
+   ],
+   "importance": 76,
+   "imageURL": "https://opengraph.githubassets.com/c0803c4e71ae59b229d28fde4945c78ff6f436d652a98182646f97b922932a77/lostfnm/hotd0g"
+  },
+  {
+   "id": "2026-12-15-openai-gpt-6-cyber-nginx-http2-exploit",
+   "date": "2026-12-15",
+   "headline": "OpenAI shows a model-driven exploit reliably hitting an NGINX HTTP/2 bug; patch now",
+   "short": "OpenAI says an agentic exploit built with GPT-6 Cyber reached code execution on every run against an NGINX HTTP/2 flaw, where a hardcoded exploit failed every time. The bug, CVE-2026-123007, affects NGINX 1.9.5 to 1.31.8 and is fixed in 1.31.9 and 1.30.7.",
+   "keyPoints": [
+    "Ikotas Labs, a Japanese security firm, found the NGINX HTTP/2 vulnerability with Codex and shared a working remote code execution exploit and proposed fixes.",
+    "nginx.org lists CVE-2026-123007 as memory corruption in HTTP/2 flow control, with versions 1.9.5 to 1.31.8 vulnerable and 1.31.9+ and 1.30.7+ not vulnerable.",
+    "The NGINX changelog dates 1.31.9 to 18 November 2026 and describes a flow control window overflow that might crash a worker process or have other impact.",
+    "OpenAI says its agentic exploit reached code execution in every run on a Rocky Linux test server under heavy load, while the hardcoded exploit stopped in every observed run.",
+    "The technique, which OpenAI calls dynamic weird machine programming, has the model adapt its payload to the live target, for example from disclosed heap contents.",
+    "OpenAI says the exploit worked without knowing the operating system in advance and on machines with and without AVX-512.",
+    "OpenAI released no exploit or tooling, and advises upgrading NGINX and revising exploitability ratings that assume such bugs are hard to weaponise."
+   ],
+   "whyItMatters": "NGINX with HTTP/2 sits in front of a large share of backends, and a bug described upstream as a possible worker crash is now shown to be reliably exploitable for code execution. Check that every NGINX you run is on 1.31.9, 1.30.7 or later.",
+   "sources": [
+    {
+     "title": "Dynamic Weird Machine Programming",
+     "url": "https://openai.com/index/dynamic-weird-machine-programming"
+    },
+    {
+     "title": "nginx security advisories",
+     "url": "https://nginx.org/en/security_advisories.html"
+    },
+    {
+     "title": "nginx CHANGES",
+     "url": "https://nginx.org/en/CHANGES"
+    },
+    {
+     "title": "[AINews] GPT-6.3 Unshreds Paper and Shreds Minds",
+     "url": "https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123/"
+    }
+   ],
+   "tags": [
+    "security",
+    "cloud-infra",
+    "ai-industry"
+   ],
+   "importance": 70,
+   "imageURL": null
+  },
+  {
+   "id": "2026-12-15-gemini-decision-2",
+   "date": "2026-12-15",
+   "headline": "Google releases Gemini Decision 2, a model that scores options instead of writing text",
+   "short": "Google DeepMind released Gemini Decision 2, an upgrade to its Gemini Decisions API. Rather than generating text, it returns probability scores for fixed questions in one step. It is available now in Google AI Studio at $0.10 per million input tokens, with no charge for output.",
+   "keyPoints": [
+    "A decision model returns probability scores for each option in a single step, for yes/no, multiple-choice and rubric-scoring questions.",
+    "It accepts text, images, audio, video and PDFs, with up to 256K tokens in one request.",
+    "One request can carry hundreds of questions against a shared input, and that input is billed once.",
+    "Google quotes end-to-end API latency of 120 to 170 ms and says the model is faster than Decision 1 at the same price.",
+    "Google reports a score of 79 on the Artificial Analysis Decision Index, up 13 points and tied for first place.",
+    "The model ID is gemini-decision-2; it is available in AI Studio with a no-cost tier, and in public preview on Google Cloud.",
+    "Google says more than 30 billion decisions have been scored since the API launched last month; the post does not mention regional or EU availability."
+   ],
+   "whyItMatters": "Classification, routing, ranking and LLM-as-judge steps in a backend or agent loop can be done with one cheap, fast call that returns calibrated scores instead of parsed text. It is worth testing against the generative models you use for those jobs today.",
+   "sources": [
+    {
+     "title": "Gemini Decision 2: A frontier decision model",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+    },
+    {
+     "title": "Gemini Decision 2 | Hacker News",
+     "url": "https://news.ycombinator.com/item?id=50911482"
+    },
+    {
+     "title": "[AINews] GPT-6.3 Unshreds Paper and Shreds Minds",
+     "url": "https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123/"
+    }
+   ],
+   "tags": [
+    "ai-models"
+   ],
+   "importance": 62,
+   "imageURL": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__key-artlockup__light.width-1300.png"
+  },
+  {
    "id": "2026-12-15-anthropic-scaling-internal-agents",
    "date": "2026-12-15",
    "headline": "Anthropic says about 43,000 internal agents now work alongside its 5,300 staff",
@@ -28,6 +136,83 @@
    ],
    "importance": 60,
    "imageURL": "https://assets.claude.com/9341cab71ae66992d47c072afcb355570a4ad140.jpg"
+  },
+  {
+   "id": "2026-12-15-trace-act-open-model-id-checks",
+   "date": "2026-12-15",
+   "headline": "Open-model groups campaign against the US TRACE Act and its download identity records",
+   "short": "Two advocacy groups are asking the US Congress to reject the TRACE Act, H.R. 11301. They say it would make hosting sites collect identity details from people who upload or download certain foreign-origin open models. The bill is in committee, and this summary rests on the campaigners' description of it.",
+   "keyPoints": [
+    "OSAI Defense says Reps. Josh Gottheimer and John Moolenaar introduced H.R. 11301 on 9 December 2026 and that it sits in the House Energy and Commerce Committee.",
+    "According to OSAI Defense, hosts would have to collect a name, country, affiliation and a verified email and phone number before a download of a covered model.",
+    "The same page says people uploading a covered model would have to provide a government ID.",
+    "Covered models would be those from a foreign entity of concern and anything derived from them by fine-tuning, merging or quantizing.",
+    "Hosts would keep records of who downloaded what, with date, time and IP address, and small hosts would have the same duties as large ones.",
+    "The Open Intelligence Foundation's open letter asks Congress to reject the bill in its current form; the page read showed no named signatories.",
+    "Neither page links to the bill text, so these requirements have not been checked against the bill itself."
+   ],
+   "whyItMatters": "Most open-weight models are hosted on US platforms, and derivatives of Chinese models such as Qwen and DeepSeek are among the most used. If this passed as described, pulling those weights from anywhere, France included, could require identifying yourself.",
+   "sources": [
+    {
+     "title": "Tell Congress: No ID Checks for Open Models",
+     "url": "https://osaidefense.org/campaigns/stop-the-trace-act/"
+    },
+    {
+     "title": "We call upon Congress to protect open source and open-weight A.I.",
+     "url": "https://openintelligence.foundation/protect-open-models/"
+    },
+    {
+     "title": "We call upon Congress to protect open source and open-weight A.I. | Hacker News",
+     "url": "https://news.ycombinator.com/item?id=50913048"
+    },
+    {
+     "title": "[AINews] GPT-6.3 Unshreds Paper and Shreds Minds",
+     "url": "https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123/"
+    }
+   ],
+   "tags": [
+    "regulation",
+    "ai-models"
+   ],
+   "importance": 45,
+   "imageURL": "https://osaidefense.org/og/campaigns/stop-the-trace-act.png"
+  },
+  {
+   "id": "2026-12-15-fly-sprites-2",
+   "date": "2026-12-15",
+   "headline": "Fly.io ships Sprites 2 sandboxes with forking, custom images and egress rules; no EU region",
+   "short": "Fly.io released Sprites 2, a rebuild of its persistent Linux sandboxes that sleep when idle. It adds forking from checkpoints, custom container images, per-service URLs and strict egress policies. It runs only in Virginia for now and is not yet covered by EU data processing terms.",
+   "keyPoints": [
+    "A checkpoint can be forked into many independent Sprites, copying the disk but not memory or running processes, with up to 10,000 live forks per checkpoint.",
+    "Sprites can be created from any public or private container image, including systemd-based images such as NixOS.",
+    "Each named service can get a public or private URL, and Sprites reach each other only through per-service grants.",
+    "Egress policies can allow or deny outbound connections per Sprite, up to blocking all outbound traffic, and tokens can be scoped and revoked per agent or customer.",
+    "The default size is 8 CPUs, 8 GB RAM and 100 GB disk, billed per second at $0.0385 per CPU-hour and $0.021875 per GB-hour while awake.",
+    "The API differs from Sprites 1, some endpoints are gone and there is no automatic migration tool.",
+    "Fly says workloads that need SOC 2 coverage or EU data processing terms should stay on Sprites 1 for now."
+   ],
+   "whyItMatters": "Forkable sandboxes with egress control are a practical place to run code written by agents. The Virginia-only region and missing EU data terms rule it out for now for workloads that must stay in Europe.",
+   "sources": [
+    {
+     "title": "Sprites 2 overview",
+     "url": "https://docs.fly.io/sprites/sprites-2/overview"
+    },
+    {
+     "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
+     "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/"
+    },
+    {
+     "title": "Sprites 2 | Hacker News",
+     "url": "https://news.ycombinator.com/item?id=50906969"
+    }
+   ],
+   "tags": [
+    "cloud-infra",
+    "ai-agents",
+    "dev-tools"
+   ],
+   "importance": 45,
+   "imageURL": "https://fly-io.mintlify.site/_mintlify/api/og/v2?division=Sprites&title=Sprites+2+overview&description=Sprites+2+is+the+next+version+of+Sprites.+Learn+what%27s+new%2C+how+it+differs+from+Sprites+1%2C+how+to+get+access%2C+and+the+limits+that+apply.&theme=f0737b3229ba5860dd38e0d9&signature=1fec99e41c84a1eabe3aa34f9efa08b6131980e3d3b985c2decf1986c380e43d"
   },
   {
    "id": "2026-12-14-openai-skydive-realtime-computer-use",
@@ -172,6 +357,38 @@
    ],
    "importance": 70,
    "imageURL": "https://status.hashicorp.com/og-image.png"
+  },
+  {
+   "id": "2026-12-14-go-contributions-llm-era-policy",
+   "date": "2026-12-14",
+   "headline": "Go sets rules for LLM-assisted contributions: self-review, no AI co-authors, possible bans",
+   "short": "The Go team published its policy for contributions made with LLMs. Contributors must review and fully understand what they submit, and may not list AI tools as co-authors. Maintainers may close changes that fall short without review and ban repeat offenders.",
+   "keyPoints": [
+    "The Go team says total change lists more than doubled over the past three months compared with the same period last year.",
+    "Casual contributions tripled while the share that lands halved to 30%.",
+    "Contributors must self-review code, commit messages, documentation and bug reports before asking for review, including anything an LLM produced.",
+    "A contributor must be able to explain every changed line, and AI tools may not be listed as co-authors because only humans can sign the CLA and be accountable.",
+    "Bug reports and fixes must state why they matter and their impact, and change descriptions need a concise summary, preferably hand-written.",
+    "LLM use is not banned: rough work is acceptable if clearly marked, for example as an unreviewed LLM draft.",
+    "The project is exploring an AGENTS.md file and a self-attestation step for new contributors, and says the stance will probably need revisiting soon."
+   ],
+   "whyItMatters": "This is a major language project putting a written rule on agent-produced patches, and other projects are likely to copy it. If you contribute to Go with a coding agent, remove AI co-author trailers and be ready to defend every line.",
+   "sources": [
+    {
+     "title": "Go Contributions in the LLM Era",
+     "url": "https://go.dev/blog/llm-era"
+    },
+    {
+     "title": "Go Contributions in the LLM Era | Hacker News",
+     "url": "https://news.ycombinator.com/item?id=50905666"
+    }
+   ],
+   "tags": [
+    "languages",
+    "ai-agents"
+   ],
+   "importance": 55,
+   "imageURL": "https://go.dev/doc/gopher/gopher5logo.jpg"
   },
   {
    "id": "2026-12-14-openai-no-full-recursive-self-improvement",
@@ -403,6 +620,37 @@
    ],
    "importance": 70,
    "imageURL": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/03/MS_Actional-Insights_AI-agents.jpg"
+  },
+  {
+   "id": "2026-12-11-france-dg-tresor-intrusion",
+   "date": "2026-12-11",
+   "headline": "French Treasury confirms an intrusion through a recent critical Microsoft vulnerability",
+   "short": "France's economy ministry says a malicious actor accessed the information system of the Directorate General of the Treasury during the night of 9 to 10 December. The attacker used a recent critical vulnerability in a Microsoft application. Some services were taken offline as a precaution.",
+   "keyPoints": [
+    "The ministry published press release No. 1323, dated 11 December 2026, describing an ongoing cyberattack on DG Trésor.",
+    "The access took place during the night of 9 to 10 December.",
+    "The release attributes the entry to a recent critical vulnerability linked to a Microsoft application, without naming the product or the flaw.",
+    "Some services were taken offline preventively for the duration of the investigation.",
+    "The release does not say what data was accessed and names no attacker.",
+    "DG Trésor's IT teams are working with ministerial and interministerial security services to diagnose the incident and restore services."
+   ],
+   "whyItMatters": "A core French state body was breached within days of a critical Microsoft flaw becoming known, which shows how short the patch window has become. The ministry has not yet said whether any data was taken.",
+   "sources": [
+    {
+     "title": "Accès illégitime au système d'information de la Direction générale du Trésor",
+     "url": "https://presse.economie.gouv.fr/acces-illegitime-au-systeme-dinformation-de-la-direction-generale-du-tresor/"
+    },
+    {
+     "title": "Unauthorized access to the information system of France's Ministry of Finance | Hacker News",
+     "url": "https://news.ycombinator.com/item?id=50897197"
+    }
+   ],
+   "tags": [
+    "security",
+    "regulation"
+   ],
+   "importance": 55,
+   "imageURL": "https://economie-gouv.epresspack.me/storage/clients/125/min-mefsien_1797035766.jpg"
   },
   {
    "id": "2026-12-10-web-install-api-edge-chrome",
@@ -999,5 +1247,5 @@
    "imageURL": "https://techcrunch.com/wp-content/uploads/2026/09/GettyImages-2294192768.jpg?resize=1200,798"
   }
  ],
- "generatedAt": "2026-12-15T15:20:42.012910+00:00"
+ "generatedAt": "2026-12-16T10:33:01.821470+00:00"
 }
