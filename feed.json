@@ -2,6 +2,168 @@
  "version": 1,
  "items": [
   {
+   "id": "2026-12-16-google-gemini-titanium-cyber-model",
+   "date": "2026-12-16",
+   "headline": "Google launches Gemini Titanium, a cyber-defense model limited to vetted partners",
+   "short": "Google released Gemini Titanium, a frontier model built for finding and fixing security vulnerabilities. Only approved partners can use it for now, through a tightly controlled tier called Fairwind Beacon. Google says early testers found more than 100 zero-days in 48 hours.",
+   "keyPoints": [
+    "Access goes through Fairwind Beacon, a tier for approved critical infrastructure operators, allied governments and authorised red-team providers, with wider API access through Gemini for business to follow.",
+    "Pricing is $6 per million input tokens and $30 per million output tokens.",
+    "Chrome's security team says the model found five times more verified vulnerabilities than comparable models, including 140 that were previously unknown.",
+    "In tests by Wiz, it found a chained cloud-access bypass in 15 minutes, after more than 370 agent-hours of earlier testing had found no critical issue.",
+    "Five researchers and groups with 48 hours of early access reported more than 100 zero-days in critical systems, all now in responsible disclosure.",
+    "Google reports 92.2% pass@1 on SEC-bench Pro and 100% on ExploitBench V8; these figures come from Google and have not been checked independently.",
+    "Named launch partners include CrowdStrike, Palo Alto Networks, SentinelOne, Fortinet, Zscaler, Snowflake and Chainguard."
+   ],
+   "whyItMatters": "Google, OpenAI and Anthropic now all have models that find exploitable bugs faster than human teams, so unpatched dependencies get found and exploited sooner. The defence these models offer goes first to large vendors, not to ordinary development teams.",
+   "sources": [
+    {
+     "title": "Advancing frontier cyber defense with Gemini Titanium",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    },
+    {
+     "title": "Advancing frontier cyber defense with Gemini Titanium (DeepMind)",
+     "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50921547"
+    }
+   ],
+   "tags": [
+    "ai-models",
+    "security"
+   ],
+   "importance": 76,
+   "imageURL": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-titanium__blog-cover__16-9.width-1300.png"
+  },
+  {
+   "id": "2026-12-16-google-workspace-agents-must-use-mcp",
+   "date": "2026-12-16",
+   "headline": "Google will require third-party AI agents to reach Workspace data through its MCP servers",
+   "short": "From February 1, 2027, outside AI agents that read Gmail, Drive and other Workspace data must go through Google's Workspace MCP servers or its CLI. A new addendum to the API terms also caps how long agents can keep embeddings and other derived data: 30 days.",
+   "keyPoints": [
+    "The Workspace AI Tools Addendum, last modified on November 24, 2026, adds to the Google APIs Terms of Service and overrides them where the two conflict.",
+    "From February 1, 2027, external agents and access tools must use the Google Workspace MCP servers or the gwscli command-line tool to access Workspace data.",
+    "Derived data such as vector embeddings, memory indexes, user profiles and organisational graphs may not be kept for more than 30 days.",
+    "Workspace data may not be used to train, fine-tune or distil models, and must be deleted once the user revokes access.",
+    "The generally available MCP servers allow up to 5,000 requests per day per project and per product on the Standard tier, with no billing account needed.",
+    "From February 1, 2027, external agents that call the REST APIs directly are held to Standard-tier quotas; from April 1, 2027, Gmail, Calendar and Drive MCP use on the Scaled tier is billed from the first request.",
+    "Google says it can cut off a tool's access at once if it reasonably believes the rules are broken, and it may require compliance audits."
+   ],
+   "whyItMatters": "Any app or agent that integrates with Gmail or Drive has to move from direct REST calls to MCP before February, and rethink how long it keeps embeddings. This is also the first time a major platform has made MCP the required way in.",
+   "sources": [
+    {
+     "title": "Workspace AI Tools Addendum",
+     "url": "https://workspace.google.com/terms/ai-tools"
+    },
+    {
+     "title": "Google Workspace quota usage tiers",
+     "url": "https://developers.google.com/workspace/guides/quota-usage-tiers"
+    },
+    {
+     "title": "Google will require third-party AI agents to use its MCP servers for Gmail and Drive access",
+     "url": "https://www.androidauthority.com/google-ai-agent-rules-gmail-drive-mcp-30-day-limit-3747088/"
+    }
+   ],
+   "tags": [
+    "ai-agents",
+    "dev-tools"
+   ],
+   "importance": 66,
+   "imageURL": "https://www.gstatic.com/devrel-devsite/prod/v5a4ce6f164184121c7f597402277bca911eae3d163b0fac5e6459801005262cd/developers/images/opengraph/white.png"
+  },
+  {
+   "id": "2026-12-16-redis-ci-breach-backups-signing-keys",
+   "date": "2026-12-16",
+   "headline": "Redis breach: attacker took over CI workflows, stole backups and forced a package-key rotation",
+   "short": "Redis says an attacker used stolen GitHub tokens to add malicious workflows to its repositories and run code on its build systems. The attacker took 8.4 MB of backups from 26 entry-level customer databases. Redis is replacing its package signing keys but has found no tampering with its packages.",
+   "keyPoints": [
+    "On December 13, the attacker got into a service that manages test results and used a stolen access key to read stored credentials.",
+    "On December 14, stolen GitHub tokens were used to add malicious workflows to Redis repositories, nine of them public, including Redis Search, RedisJSON and Redis Time Series.",
+    "The attacker took 8.4 MB of backup data from 26 entry-level databases bought through third-party services, and Redis has contacted all of their owners.",
+    "Redis turned off GitHub Actions across 208 repositories and replaced three GitHub App keys.",
+    "The APT and RPM repositories at packages.redis.io have been re-signed with new keys, so users must remove the old key and install the new one before their next install or update.",
+    "Redis says the official client libraries were not affected and it has found no tampering with its packages or Docker images, but its review is still going on."
+   ],
+   "whyItMatters": "If you install Redis from packages.redis.io, you must change the signing key before your next install or update. The attack also shows again how stolen CI tokens can put a project's release pipeline at risk.",
+   "sources": [
+    {
+     "title": "Security Incident: Update on Redis development systems and software releases",
+     "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50923985"
+    }
+   ],
+   "tags": [
+    "security"
+   ],
+   "importance": 60,
+   "imageURL": "https://cdn.sanity.io/images/sy1jschh/production/bda4a9c6461b0d88c3f1e02386debdc8627e0725-1200x628.png?w=1200&h=630&fit=crop"
+  },
+  {
+   "id": "2026-12-16-gemini-live-1-and-live-duplex-1",
+   "date": "2026-12-16",
+   "headline": "Google ships Gemini Live 1 and Live Duplex 1, real-time voice models for developers",
+   "short": "Google released two real-time voice models in the Gemini API. Gemini Live 1 is built for voice agents at scale. Gemini Live Duplex 1 can listen, watch and speak at the same time, so it can interrupt and give listening cues like a person.",
+   "keyPoints": [
+    "In the API the models are called gemini-live-1 and gemini-live-duplex-1, and both can be tried in Google AI Studio.",
+    "Live 1 supports more than 70 languages and over 2,000 voices, while Duplex 1 is tuned mainly for English.",
+    "Duplex 1 runs over WebRTC or WebSocket, with asynchronous tool calls and Google Search grounding.",
+    "Google reports that Live 1 completes 88.0% of tasks on Sierra's Tau-Bench 3.0 Voice, up from 79.2% for the previous model.",
+    "Cached input tokens are 95% cheaper on both models, and all generated audio carries a SynthID watermark.",
+    "Google's post does not give base prices or say whether the models are available in the EU."
+   ],
+   "whyItMatters": "Teams building voice agents get a production Google model with built-in tool calls, plus a cheap way to cache long system prompts. The full-duplex model is a new kind of conversational interface to try.",
+   "sources": [
+    {
+     "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50925298"
+    }
+   ],
+   "tags": [
+    "ai-models"
+   ],
+   "importance": 50,
+   "imageURL": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1-and-gemini-live-1-bundle.width-1300_xoCI79j.png"
+  },
+  {
+   "id": "2026-12-16-meta-muse-ember-1-1",
+   "date": "2026-12-16",
+   "headline": "Meta releases Muse Ember 1.1, a very cheap multimodal model for agent subtasks",
+   "short": "Meta updated Muse Ember, its smallest multimodal model, aimed at high-volume subagent work. It has a 1M-token context and costs $0.07 per million input tokens. Meta reports large gains over version 1.0 on agent and terminal benchmarks.",
+   "keyPoints": [
+    "Muse Ember 1.1 accepts text, images, audio and video and has a 1M-token context window.",
+    "Pricing per million tokens is $0.07 for input, $0.35 for output and $0.002 for cached input.",
+    "Meta reports a Terminal-Bench 4.1 score of 54.0, up from 41.9 for version 1.0, against 33.3 for Claude Haiku 5.5 in its own table.",
+    "Haiku 5.5 still beats it on FrontierCode 2.0.1, at 34.9 against 29.7.",
+    "It is available through Meta's Model API, OpenRouter and Muse Code subscriptions from $5 a month.",
+    "Meta's page does not give the model's size, licence, open-weight status or EU availability."
+   ],
+   "whyItMatters": "It is a new low-cost choice for the worker model in an agent setup, where a larger model plans and a cheap one carries out the steps. The benchmark figures come from Meta's own page.",
+   "sources": [
+    {
+     "title": "Muse Ember | Meta",
+     "url": "https://dev.meta.ai/models/muse-ember"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50925648"
+    }
+   ],
+   "tags": [
+    "ai-models"
+   ],
+   "importance": 40,
+   "imageURL": "https://dev.meta.ai/social/og-build-with-muse.png"
+  },
+  {
    "id": "2026-12-15-ios-hotd0g-sandbox-escape-zero-day",
    "date": "2026-12-15",
    "headline": "Researcher publishes an unpatched iOS sandbox escape covering iOS 15.0 to 27.3 RC",
@@ -1247,5 +1409,5 @@
    "imageURL": "https://techcrunch.com/wp-content/uploads/2026/09/GettyImages-2294192768.jpg?resize=1200,798"
   }
  ],
- "generatedAt": "2026-12-16T10:33:01.821470+00:00"
+ "generatedAt": "2026-12-17T08:28:59.962041+00:00"
 }
