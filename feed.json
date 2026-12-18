@@ -2,6 +2,132 @@
  "version": 1,
  "items": [
   {
+   "id": "2026-12-17-mistral-5-nano-flash",
+   "date": "2026-12-17",
+   "headline": "Mistral previews Mistral 5 Nano and Flash, open-weight MoE models built with NVIDIA",
+   "short": "Mistral has released a preview of its Mistral 5 family: Nano (95B parameters, 7B active) and Flash (422B, 24B active). The weights are open under a modified MIT licence. Both are priced well under a dollar per million output tokens and are already in Mistral Vibe.",
+   "keyPoints": [
+    "Mistral 5 Nano has 95B total parameters with 7B active, and Mistral says it runs on a single NVIDIA Hopper GPU.",
+    "Mistral 5 Flash has 422B total parameters with 24B active and scores 40.4 on the Artificial Analysis Intelligence Index.",
+    "Preview API prices are $0.21 input and $0.60 output per million tokens for Flash, and $0.105 input and $0.30 output for Nano.",
+    "The weights are on Hugging Face under the 'Mistral Ecosystem Open-Weight 5' licence, a modified MIT licence that stays free unless you are a model host or a large company making a lot of money from it.",
+    "On 200 tasks built from merged pull requests in Mistral's own monorepo, Flash solved 77%, against 60% for Mistral Large 4.",
+    "The models are on OpenRouter and the Mistral platform, and every paid Vibe user gets them.",
+    "Offensive-security use goes through a separate Cyber Program that requires identity checks (KYC)."
+   ],
+   "whyItMatters": "The French lab now offers a cheap open-weight model you can self-host for coding and agent work. Nano fits on one GPU, which makes EU-hosted deployment realistic.",
+   "sources": [
+    {
+     "title": "Mistral 5. Nano and Flash",
+     "url": "https://mistral.ai/news/mistral-5/"
+    },
+    {
+     "title": "Mistral 5 Nano and Flash (Hacker News discussion)",
+     "url": "https://news.ycombinator.com/item?id=50940325"
+    },
+    {
+     "title": "Mistral AI releases Mistral 5 Flash and Nano models",
+     "url": "https://huggingnews.com/ai/mistral-ai-releases-mistral-5-flash-and-nano-models-with-1m-context-wind-ad8fdff7"
+    }
+   ],
+   "tags": [
+    "ai-models"
+   ],
+   "importance": 88,
+   "imageURL": "https://mistral.ai/cms-media/api/media/file/Property%201%3DLandscape.jpg"
+  },
+  {
+   "id": "2026-12-17-anthropic-claude-conjectures",
+   "date": "2026-12-17",
+   "headline": "Anthropic publishes AI-generated biology conjectures and offers up to $100M to test them",
+   "short": "Anthropic says teams of Claude agents searched public genome and protein data and produced tens of thousands of candidate biology discoveries. It has published several hundred in an open catalog and is offering up to $100 million in grants to labs that test them.",
+   "keyPoints": [
+    "Over two months, Anthropic's molecular biology team ran thousands of Claude agents over public genome and protein-structure data.",
+    "Several hundred of the most promising candidates are published in an open catalog at conjectures.claude.com.",
+    "Each accepted project gets $120,000 in cash and $100,000 in Claude credits, out of a total of up to $100 million.",
+    "Applicants must belong to an academic or nonprofit institution. Review of applications starts in the first week of January.",
+    "Anthropic says four conjectures already have preliminary lab evidence, including a new family of RNA-guided DNA-cutting enzymes it calls FRIDGE.",
+    "It also released the mgdb database as a Claude connector and open-sourced the VIA-align protein-structure tool."
+   ],
+   "whyItMatters": "This is one of the largest attempts so far to turn large-scale agent runs into checkable scientific output. Most of the conjectures are still unconfirmed by experiment.",
+   "sources": [
+    {
+     "title": "Introducing Claude Conjectures",
+     "url": "https://www.anthropic.com/conjectures"
+    },
+    {
+     "title": "[AINews] Claude Conjectures — up to $100M to test hypotheses from 2.3 million AI-generated leads",
+     "url": "https://latent.space/p/ainews-claude-conjectures/"
+    },
+    {
+     "title": "Claude Conjectures (Hacker News discussion)",
+     "url": "https://news.ycombinator.com/item?id=50938868"
+    }
+   ],
+   "tags": [
+    "ai-industry"
+   ],
+   "importance": 60,
+   "imageURL": "https://assets.claude.com/cf14c0d1a64956bd9e98ebce5e1789946ed4b72b.jpg"
+  },
+  {
+   "id": "2026-12-17-opencode-2-6-drops-electron-for-rune",
+   "date": "2026-12-17",
+   "headline": "OpenCode 2.6 drops Electron and moves its desktop and web apps to Rust-based Rune",
+   "short": "The open-source coding agent OpenCode has rebuilt its desktop app and embedded web UI on Rune instead of Electron and SolidJS. It claims up to 100x faster performance and 40% smaller installers. GUI plugins have to change their imports.",
+   "keyPoints": [
+    "OpenCode v2.6.0 moves the desktop app and the embedded web UI from Electron and SolidJS to Rune, a Rust-based stack with no Chromium at launch.",
+    "The release claims up to 100x faster performance, memory as low as 40 MB CPU and 90 MB GPU on Windows, and installers up to 40% smaller.",
+    "The desktop app needs macOS 13, Windows 10 1803 or Linux with glibc 2.31 or newer. The web UI needs a browser with WebAssembly JSPI, such as Chrome 137+ or Safari 27+.",
+    "GUI plugins must change their imports from @opencode/plugin/gui* to @opencode/plugin/gui-experimental/*. Server and TUI plugins keep working.",
+    "Claude models are now capped at 432,000 tokens of context, with auto-compaction near 367,200 tokens.",
+    "Subagents can now nest two levels deep by default instead of one."
+   ],
+   "whyItMatters": "If you use OpenCode as a Claude Code alternative, the desktop app should be much lighter. If you wrote GUI plugins, the import change will break them.",
+   "sources": [
+    {
+     "title": "Goodbye Electron: Native Desktop and Web on Rune | OpenCode",
+     "url": "https://opencode.ai/changelog/v2.6.0"
+    },
+    {
+     "title": "Goodbye Electron: Native desktop and web on Rune (Hacker News discussion)",
+     "url": "https://news.ycombinator.com/item?id=50936753"
+    }
+   ],
+   "tags": [
+    "dev-tools",
+    "ai-agents"
+   ],
+   "importance": 50,
+   "imageURL": "https://opencode.ai/og/changelog-release-f93d336273.png"
+  },
+  {
+   "id": "2026-12-17-thinking-machines-inkling-interaction",
+   "date": "2026-12-17",
+   "headline": "Thinking Machines opens a free US preview of Inkling Interaction, a real-time voice model",
+   "short": "Thinking Machines Lab has opened a free US playground for Inkling Interaction, a full-duplex model that listens, watches and talks while calling tools. API access, with MCP and bring-your-own tools, is limited to design partners for now.",
+   "keyPoints": [
+    "Inkling Interaction is part of the Inkling 2 family, with about 410B total and 11.6B active parameters.",
+    "It reaches 0.55 seconds to first audio and scores 87.4 on the Artificial Analysis Speech to Speech Index when backed by Inkling 2.",
+    "The free playground is open in the United States to adults with a verified payment method, for up to 15 sessions of 6 minutes a day.",
+    "The API is in preview for design partners, with a public waitlist. The company plans to open it to everyone in the coming months.",
+    "The API adds your own tools, system prompt and backend model, plus MCP access, which the playground does not have.",
+    "Thinking Machines says playground sessions are recorded for trust and safety but are not used to train its models."
+   ],
+   "whyItMatters": "This adds a serious competitor in real-time voice agents next to Gemini Live and OpenAI. Developers in France will have to wait for the API, since the free preview is US-only.",
+   "sources": [
+    {
+     "title": "Introducing Inkling Interaction - Thinking Machines Lab",
+     "url": "https://thinkingmachines.ai/news/inkling-interaction/"
+    }
+   ],
+   "tags": [
+    "ai-models"
+   ],
+   "importance": 50,
+   "imageURL": "https://thinkingmachines.ai/news/inkling-interaction/images/cover-social.jpg"
+  },
+  {
    "id": "2026-12-16-google-gemini-titanium-cyber-model",
    "date": "2026-12-16",
    "headline": "Google launches Gemini Titanium, a cyber-defense model limited to vetted partners",
@@ -36,6 +162,36 @@
    ],
    "importance": 76,
    "imageURL": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-titanium__blog-cover__16-9.width-1300.png"
+  },
+  {
+   "id": "2026-12-16-linux-dirty-wrap-ktls-privilege-escalation",
+   "date": "2026-12-16",
+   "headline": "'Dirty Wrap': public root exploit for Linux kernels from 4.20 onward; patch now",
+   "short": "CVE-2026-145930 is a flaw in the Linux kernel's TLS module (kTLS) that lets an unprivileged user overwrite cached pages of a file they can only read, and so get root. It affects kernels from v4.20 (2018) on. A public exploit exists, and stable kernels were fixed on December 14.",
+   "keyPoints": [
+    "The bug is in kTLS. It lets a local user write into the page cache of a read-only file, which leads to root.",
+    "It came in with v4.20 in December 2018 and was fixed upstream in v7.4-rc6 on December 6, 2026.",
+    "The fixed stable kernels are 6.1.195, 6.6.165, 6.12.122, 6.18.68 and 7.3.9.",
+    "The disclosure says RHEL 8.10 is also exploitable, because its 4.18 kernel carries the vulnerable code as a backport.",
+    "The exploit is public. Its author says it is deterministic on v6.5 and later, and a race won in about a second on older kernels.",
+    "Until you can patch, stop the tls module from loading and unload it. The author warns that blacklisting it is not enough on Ubuntu 22.04/24.04 and SLES 16.1 on AWS, which load it themselves."
+   ],
+   "whyItMatters": "Almost every Linux server, CI runner and shared container host is affected, and a working exploit is public. Update kernels or block the tls module today.",
+   "sources": [
+    {
+     "title": "CVE-2026-145930 \"Dirty Wrap\": Linux privilege escalation on every kernel from v4.20 to v7.4-rc6",
+     "url": "https://seclists.org/oss-sec/2026/q4/1214"
+    },
+    {
+     "title": "Linux privilege escalation on every kernel from v4.20 (Hacker News discussion)",
+     "url": "https://news.ycombinator.com/item?id=50928210"
+    }
+   ],
+   "tags": [
+    "security"
+   ],
+   "importance": 76,
+   "imageURL": "https://seclists.org/images/oss-sec-img.png"
   },
   {
    "id": "2026-12-16-google-workspace-agents-must-use-mcp",
@@ -162,6 +318,35 @@
    ],
    "importance": 40,
    "imageURL": "https://dev.meta.ai/social/og-build-with-muse.png"
+  },
+  {
+   "id": "2026-12-16-google-search-login-after-30-results",
+   "date": "2026-12-16",
+   "headline": "Google Search now asks signed-out users to log in to see past the first 30 results",
+   "short": "Since December 16, signed-out Google users who try to open page four of the results see a sign-in wall. Rank trackers and SERP APIs that read results beyond position 30 have partly broken. Google has not commented.",
+   "keyPoints": [
+    "Signed-out users who click through to page four see a prompt to sign in to prove they are human and see more results.",
+    "Pages one to three still load, and the article says mobile search is not affected.",
+    "Accuranker now fetches only the top 30 daily and reuses older data for ranks 31 to 100.",
+    "SerpApi reports intermittent failures on requests beyond position 30, and Semrush briefly paused its Organic Research data.",
+    "Search Engine Roundtable says Google has made no statement. It reads the change as part of Google's anti-scraping efforts, which is the author's own inference."
+   ],
+   "whyItMatters": "If your backend or SEO tooling reads Google results beyond page three, through your own scraper or a SERP API, expect gaps or stale data from now on.",
+   "sources": [
+    {
+     "title": "Google Search Now Forcing Login After 30 Results - Breaking More Tools",
+     "url": "https://www.seroundtable.com/google-search-login-30-results-42783.html"
+    },
+    {
+     "title": "Google Search now forcing login after 30 results (Hacker News discussion)",
+     "url": "https://news.ycombinator.com/item?id=50928360"
+    }
+   ],
+   "tags": [
+    "industry"
+   ],
+   "importance": 38,
+   "imageURL": "https://images.seroundtable.com/google-sign-in-to-continue-vUQp7QAg.gif"
   },
   {
    "id": "2026-12-15-ios-hotd0g-sandbox-escape-zero-day",
@@ -1409,5 +1594,5 @@
    "imageURL": "https://techcrunch.com/wp-content/uploads/2026/09/GettyImages-2294192768.jpg?resize=1200,798"
   }
  ],
- "generatedAt": "2026-12-17T08:28:59.962041+00:00"
+ "generatedAt": "2026-12-18T08:49:50.765934+00:00"
 }
