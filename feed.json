@@ -2,6 +2,214 @@
  "version": 1,
  "items": [
   {
+   "id": "2026-12-18-anthropic-blocks-pretraining-research",
+   "date": "2026-12-18",
+   "headline": "Anthropic's next Opus model will refuse to help with LLM pretraining research",
+   "short": "Anthropic says its next Opus model will block work on LLM pretraining data, tokenizers, architectures, optimizers and scaling, for all users by default. Training changes already limit Fable 5.2. Developers on Hacker News are angry, and some report refusals on unrelated biology code.",
+   "keyPoints": [
+    "Starting with the next Opus model, Claude will block help with LLM pretraining data, tokenizers, model architectures, optimizers and scaling, at every model size.",
+    "Most reinforcement learning and kernel work is not blocked yet, but Anthropic says future models may block RL work too.",
+    "Released models, including Claude Fable 5.2, get training changes that limit how much each new model improves at pretraining methods, architectures and kernels; the aim is to stay roughly at Claude Opus 5.5's level in this area.",
+    "Blocked requests fall back visibly to an earlier Claude model in the apps, and API developers can opt in to that fallback; Anthropic admits the blocks will sometimes catch unrelated work.",
+    "Ordinary machine learning such as financial models, recommendation systems and fraud detection is not targeted, and Anthropic's internal research models are not restricted.",
+    "Anthropic says a safeguard in June weakened answers without telling users, and calls that the wrong choice.",
+    "A separate Hacker News post with about 1,500 points, from a biomedical postdoc, says Opus 5.5 now refuses routine blood-cell analysis code with a '[bio]' safeguard flag; this is one user's report and not confirmed by Anthropic."
+   ],
+   "whyItMatters": "If you use Claude Code for ML or data work, expect more refusals and fallbacks to older models, and consider keeping another provider ready for affected projects. It is also the first time a major lab has refused a whole area of software research by design.",
+   "sources": [
+    {
+     "title": "Expanding our safeguards on AI research",
+     "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    },
+    {
+     "title": "Anthropic's guardrails against open research (Interconnects)",
+     "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open"
+    },
+    {
+     "title": "Tell HN: Opus 5.5 refuses to work on any 'biology-adjacent' code",
+     "url": "https://news.ycombinator.com/item?id=50968353"
+    },
+    {
+     "title": "HN discussion: Expanding our safeguards on AI research",
+     "url": "https://news.ycombinator.com/item?id=50960304"
+    }
+   ],
+   "tags": [
+    "ai-models",
+    "ai-industry"
+   ],
+   "importance": 92,
+   "imageURL": "https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop"
+  },
+  {
+   "id": "2026-12-18-google-gemini-helium",
+   "date": "2026-12-18",
+   "headline": "Google releases Gemini Helium, a cheaper fast model built to run agent subtasks",
+   "short": "Gemini Helium is Google's new fast, high-volume model with a 1M-token context, at $1.50 in and $7.50 out per million tokens. Google says it matches Hydrogen's top score with over 40% fewer output tokens. It is in the Gemini API, AI Studio and Antigravity.",
+   "keyPoints": [
+    "Gemini Helium costs $1.50 per million input tokens and $7.50 per million output tokens, with a 1-million-token context window.",
+    "Google says that at default thinking it matches Gemini Hydrogen's top intelligence score while using over 40% fewer output tokens.",
+    "In Google's internal coding tests it cut estimated costs by 20% to 30% at medium thinking and ran coding turns up to twice as fast at xhigh.",
+    "It is built to run as a parallel subagent under a larger planner such as Gemini Neon, and it is the default model for the new Gemini agent.",
+    "The API brings back a minimal thinking level for latency-sensitive routing and high-volume work.",
+    "On Gray Swan's indirect prompt injection benchmark, 1.3% of attacks succeeded, against 3.7% for Hydrogen.",
+    "It is available in the Gemini API, Google AI Studio, Antigravity and Gemini Enterprise, and rolling out globally in the Gemini app."
+   ],
+   "whyItMatters": "It is a cheaper, faster default for high-volume and subagent work behind your backends, and it is worth benchmarking against what you pay for Hydrogen or Flash-class models today.",
+   "sources": [
+    {
+     "title": "Introducing Gemini Helium",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    },
+    {
+     "title": "HN discussion: Gemini Helium",
+     "url": "https://news.ycombinator.com/item?id=50953587"
+    }
+   ],
+   "tags": [
+    "ai-models"
+   ],
+   "importance": 82,
+   "imageURL": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-helium__blog-cover.width-1300.png"
+  },
+  {
+   "id": "2026-12-18-meta-muse-glimmer-1-5",
+   "date": "2026-12-18",
+   "headline": "Meta releases Muse Glimmer 1.5, a 30B open-weight model for local coding agents",
+   "short": "Muse Glimmer 1.5 is a dense 30B multimodal model with a 1M-token context, released under Apache 2.0 to run on a single consumer GPU. On Meta's coding benchmark it clearly beats Qwen4-35B-A3B.",
+   "keyPoints": [
+    "Muse Glimmer 1.5 is a dense 30-billion-parameter model that reads text, images and video and writes text.",
+    "It is distilled from Muse Wonder and raises the context window to 1,048,576 tokens, up from 128K in version 1.0.",
+    "The weights are under Apache 2.0, in BF16, NVFP4, GGUF and INT4 formats, on Hugging Face as meta-models/Muse-Glimmer-30B.",
+    "Meta reports 74.1 on DeepSWE v1.1, against 63.0 for Qwen4-35B-A3B and 4.4 for Muse Glimmer 1.0.",
+    "On OSWorld v2.1 it scores 32.1, against 17.2 for Qwen4-35B-A3B.",
+    "It runs locally through vLLM, SGLang, llama.cpp, ExecuTorch and Meta's Muse Inference."
+   ],
+   "whyItMatters": "It is a strong option for running a coding agent on your own hardware under a permissive license, which matters more this week as hosted models tighten what they will do.",
+   "sources": [
+    {
+     "title": "Muse Glimmer",
+     "url": "https://dev.meta.ai/models/muse-glimmer"
+    },
+    {
+     "title": "Muse Glimmer docs",
+     "url": "https://dev.meta.ai/docs/muse-glimmer"
+    },
+    {
+     "title": "HN discussion: Muse Glimmer 1.5",
+     "url": "https://news.ycombinator.com/item?id=50957517"
+    }
+   ],
+   "tags": [
+    "ai-models"
+   ],
+   "importance": 68,
+   "imageURL": "https://dev.meta.ai/social/og-build-with-muse.png"
+  },
+  {
+   "id": "2026-12-18-anthropic-rattle-verified-language",
+   "date": "2026-12-18",
+   "headline": "Anthropic releases Rattle, a Rust-like language verified down to x86 bytes, as a research preview",
+   "short": "Anthropic published Rattle, a Rust-like language whose function contracts are proved in its own proof assistant, AnTT, down to the x86-64 binary. It is Apache-licensed, unmaintained and unaudited. A blogger has already found three parser bugs.",
+   "keyPoints": [
+    "Rattle is a dependently typed, Rust-like language: functions carry requires and ensures contracts written in AnTT, a proof assistant shipped in the same repository.",
+    "Each compiler backend must prove that it preserves program semantics, all the way to x86-64 executable bytes; the frontend is trusted for now.",
+    "The README targets debug builds about 10 times faster than Rust and a verified optimizing backend that competes with LLVM O3.",
+    "Only x86-64 Linux without glibc is supported, and the code is released under Apache 2.0.",
+    "Anthropic labels it a research preview, not maintained and not security audited, and says both Rattle and AnTT have known holes.",
+    "A post by Modestas Valauskas describes three programs the parser wrongly rejects, caused by gaps between the formal grammar and what its authors meant."
+   ],
+   "whyItMatters": "It is a concrete experiment in letting AI write code that is checked by proofs instead of reviewed by people. It is useful to study, but not for production.",
+   "sources": [
+    {
+     "title": "anthropics/rattle on GitHub",
+     "url": "https://github.com/anthropics/rattle"
+    },
+    {
+     "title": "Anthropic releases Rattle (The New Stack)",
+     "url": "https://thenewstack.io/anthropic-rattle-verified-language/"
+    },
+    {
+     "title": "Three bugs in Anthropic's verified Rattle parser",
+     "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/"
+    },
+    {
+     "title": "HN discussion: Anthropic's Rattle Language",
+     "url": "https://news.ycombinator.com/item?id=50953345"
+    }
+   ],
+   "tags": [
+    "languages",
+    "ai-agents"
+   ],
+   "importance": 66,
+   "imageURL": "https://opengraph.githubassets.com/5331e0388c513f0bc61b693434e6c54a97ec75df293d728d9fdfbdb6c61bf8c2/anthropics/rattle"
+  },
+  {
+   "id": "2026-12-18-openai-gpt-live-1-2",
+   "date": "2026-12-18",
+   "headline": "OpenAI ships GPT-Live-1.2, a voice model that also sees live video, in ChatGPT and the API",
+   "short": "GPT-Live-1.2 adds full-duplex video to OpenAI's real-time voice model, so it can listen, speak and watch a camera or shared screen at the same time. It is the default voice in paid ChatGPT plans and is available in the API.",
+   "keyPoints": [
+    "GPT-Live-1.2 adds full-duplex video to the full-duplex audio design of GPT-Live-1, with camera and screen-sharing input.",
+    "It is the default voice model for ChatGPT Plus, Pro, Business and Enterprise, and powers voice in Codex and calls with Dots.",
+    "Free and Go users get a lighter GPT-Live-1.2 Quip by default.",
+    "The OpenAI API offers the model with full-duplex video and a new speech_eagerness parameter that controls how fast it responds.",
+    "The API now has 40 voices, 10 of them new.",
+    "The announcement gives no API pricing and no EU availability details."
+   ],
+   "whyItMatters": "It is the third live voice and video model in three days, after releases from Google and Thinking Machines, and it gives developers an API for real-time camera assistants without having to stitch speech and vision models together.",
+   "sources": [
+    {
+     "title": "Introducing GPT-Live-1.2",
+     "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+    },
+    {
+     "title": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines",
+     "url": "https://latent.space/p/ainews-gpt-live-1-2/"
+    },
+    {
+     "title": "HN discussion: GPT-Live-1.2",
+     "url": "https://news.ycombinator.com/item?id=50953208"
+    }
+   ],
+   "tags": [
+    "ai-models"
+   ],
+   "importance": 58,
+   "imageURL": "https://images.ctfassets.net/kftzwdyauwt9/6ovMGFKAgBbIuf1Mm3ScD0/1df26d1f3c8dad304b3451ec3dee6e3f/chatgpt-voice-cup-social.png?w=1600&h=900&fit=fill"
+  },
+  {
+   "id": "2026-12-18-gitlab-post-quantum-ssh-keys",
+   "date": "2026-12-18",
+   "headline": "GitLab.com accepts hybrid post-quantum SSH keys; OpenSSH 10.6 required",
+   "short": "GitLab.com now supports the hybrid ML-DSA-44 + Ed25519 SSH key type for users and host keys, alongside post-quantum key exchange. GitLab 19.7 brings the same key type to self-managed and Dedicated instances.",
+   "keyPoints": [
+    "GitLab.com uses mlkem768x25519-sha256 for key exchange, which OpenSSH 10.0 and later select by default.",
+    "Host keys and user keys can use the hybrid ssh-mldsa44-ed25519 type, created with ssh-keygen -t mldsa44-ed25519.",
+    "The client needs OpenSSH 10.6 or later; macOS's built-in OpenSSH 10.5 writes an experimental format that GitLab rejects.",
+    "GitLab 19.7 adds the key type on every tier for GitLab.com, self-managed and Dedicated, but not in FIPS mode.",
+    "The new keys can also sign commits, and on Premium and Ultimate they can act as group SSH certificate authorities."
+   ],
+   "whyItMatters": "After this month's OpenSSH changes and the warnings about weak curves, this is one of the first large Git hosts where you can actually move to post-quantum SSH keys.",
+   "sources": [
+    {
+     "title": "GitLab.com now supports post-quantum SSH",
+     "url": "https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/"
+    },
+    {
+     "title": "HN discussion",
+     "url": "https://news.ycombinator.com/item?id=50961089"
+    }
+   ],
+   "tags": [
+    "security",
+    "dev-tools"
+   ],
+   "importance": 45,
+   "imageURL": "https://res.cloudinary.com/about-gitlab-com/image/upload/v1797628723/n3zdgzfbw4lxqskgkewj.png"
+  },
+  {
    "id": "2026-12-17-mistral-5-nano-flash",
    "date": "2026-12-17",
    "headline": "Mistral previews Mistral 5 Nano and Flash, open-weight MoE models built with NVIDIA",
@@ -69,6 +277,40 @@
    ],
    "importance": 60,
    "imageURL": "https://assets.claude.com/cf14c0d1a64956bd9e98ebce5e1789946ed4b72b.jpg"
+  },
+  {
+   "id": "2026-12-17-1password-breach-fake-job-interview",
+   "date": "2026-12-17",
+   "headline": "1Password traces its breach to a fake coding test that led to malicious code in production",
+   "short": "1Password says a fake recruiter's coding challenge infected a developer, whose GitHub token let the attacker poison CI and ship malicious code to production for about 24 minutes. User records were exported, but 1Password says vault contents were not.",
+   "keyPoints": [
+    "On November 14 a fake LinkedIn recruiter gave a developer a coding challenge, and the developer ran it on a personal computer, which installed malware.",
+    "The attacker used an existing SSH connection to reach the developer's corporate Linux machine and stole a GitHub CLI OAuth token.",
+    "Using a hard-coded AWS key and poisoned CI workflows on unprotected branches, the attacker pushed a release tag that the pipeline deployed to production on November 19.",
+    "The malicious code ran in the US environment for about 24 minutes and exported the users table, including emails, SRP verifiers, salts and public keys.",
+    "1Password says encrypted vault contents and their keys were not accessed, and the Canadian and European environments were not affected.",
+    "The company is retiring corporate Linux devices, blocking inbound remote connections and tightening release controls, and CrowdStrike is checking the remediation."
+   ],
+   "whyItMatters": "The same chain could hit almost any team: a personal machine, a long-lived GitHub token, a hard-coded cloud key and an unprotected release tag. Check your tag protections and CI secrets.",
+   "sources": [
+    {
+     "title": "Security incident technical analysis (1Password)",
+     "url": "https://1password.com/blog/security-incident-technical-analysis-nov-2026"
+    },
+    {
+     "title": "1Password to ditch corporate Linux devices after bogus job interview led to breach",
+     "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662"
+    },
+    {
+     "title": "HN discussion",
+     "url": "https://news.ycombinator.com/item?id=50965782"
+    }
+   ],
+   "tags": [
+    "security"
+   ],
+   "importance": 56,
+   "imageURL": "https://images.ctfassets.net/3091ajzcmzlr/3yu0DTU3edoU7HK8MxkW54/c5e7801fb8c0d7d52295da96af7e8013/business_2x.webp"
   },
   {
    "id": "2026-12-17-opencode-2-6-drops-electron-for-rune",
@@ -1594,5 +1836,5 @@
    "imageURL": "https://techcrunch.com/wp-content/uploads/2026/09/GettyImages-2294192768.jpg?resize=1200,798"
   }
  ],
- "generatedAt": "2026-12-18T08:49:50.765934+00:00"
+ "generatedAt": "2026-12-20T10:33:35.417752+00:00"
 }
