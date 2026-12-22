@@ -2,6 +2,214 @@
  "version": 1,
  "items": [
   {
+   "id": "2026-12-22-kimi-k3-2-flash",
+   "date": "2026-12-22",
+   "headline": "Moonshot releases Kimi K3.2 Flash, a cheap 1M-context model for subagents; weights to follow",
+   "short": "Moonshot AI released Kimi K3.2 Flash, its first small model built for speed and cost. It has a 1M-token context and costs $0.30 per million input tokens and $1.20 per million output. It is live in Kimi's apps and Kimi Code; API access and open weights are promised but not yet out.",
+   "keyPoints": [
+    "K3.2 Flash accepts image and video input natively and has a 1M-token context window.",
+    "Cached input costs $0.006 per million tokens on the Kimi API price list.",
+    "Moonshot designed it to run as subagents under K3.1 Pro, which orchestrates while Flash handles parallel tasks such as codebase exploration and testing.",
+    "The model is available now in Kimi.ai, the mobile apps, Kimi Work and Kimi Code, while the API is marked as coming soon.",
+    "Moonshot says it will open the weights in the coming weeks and has not named a licence.",
+    "The announcement compares it with DeepSeek-V4.1-Flash-1214, MiniMax M4, GPT 6.2 Sol and Claude Opus 5.5 only in a chart, without scores in the text.",
+    "Moonshot lists known issues including overthinking at Max effort and scope overreach, and recommends bounding scope in AGENTS.md and using sandboxing."
+   ],
+   "whyItMatters": "It adds another very cheap option for agent subtasks next to DeepSeek V4.1 Flash, Gemini Helium and Muse Ember. It becomes useful to you once the API or the weights are actually released.",
+   "sources": [
+    {
+     "title": "Kimi K3.2 Flash",
+     "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=51000756"
+    }
+   ],
+   "tags": [
+    "ai-models",
+    "ai-agents"
+   ],
+   "importance": 56,
+   "imageURL": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/managed-assets/3ef3e780-1564-4652-bc42-698e775fc476.webp?x-tos-process=image%2Fresize%2Cm_fill%2Cw_1200%2Ch_630"
+  },
+  {
+   "id": "2026-12-21-anthropic-claude-opus-5-6-sonnet-5-6",
+   "date": "2026-12-21",
+   "headline": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, with classifiers that block some research",
+   "short": "Anthropic shipped Claude Opus 5.6 and Sonnet 5.6 at the same per-token prices as the 5.5 models. Classifiers now cover biology, cybersecurity, cryptography and LLM pretraining research, and blocked requests are rerouted to an older model.",
+   "keyPoints": [
+    "Anthropic published the release on 21 December 2026, with model IDs claude-opus-5-6 and claude-sonnet-5-6.",
+    "Prices per million tokens stay at $4 input and $20 output for Opus and $2 and $10 for Sonnet, with Opus fast mode at $8 and $40.",
+    "Opus 5.6 scores 57.6% on FrontierCode 2.0 against 47.3% for Opus 5.5, and 73.0% against 69.2% on Terminal-Bench 4.1.",
+    "Sonnet 5.6 scores 67.9% on Terminal-Bench 4.1, slightly below the 68.8% of Sonnet 5.5, and Anthropic says it costs about 10% more in Claude Code at default settings.",
+    "Blocked requests are redirected to an earlier model: Opus 5.6 falls back to Opus 5, Sonnet 5.6 to Sonnet 5.5, and cryptography requests go to the 5.5 models.",
+    "Anthropic offers a Cyber Verification Program, a Life Sciences Verification Program and a \"Defense Access\" tier for users who need the restricted domains.",
+    "Thinking is always on in the new models, and an API request that tries to turn it off returns an error."
+   ],
+   "whyItMatters": "These are the new default models for Claude Code and the API, so check any code that disables thinking. Security, cryptography or ML work may be silently served by an older model unless you are verified.",
+   "sources": [
+    {
+     "title": "Opus 5.6 and Sonnet 5.6",
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+     "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+     "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+    },
+    {
+     "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf]",
+     "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50995718"
+    }
+   ],
+   "tags": [
+    "ai-models",
+    "ai-agents"
+   ],
+   "importance": 92,
+   "imageURL": "https://assets.claude.com/a39e96880e09f416deea71dc0fb832b6be3aab3a.jpg"
+  },
+  {
+   "id": "2026-12-21-openai-voyager-gpt-ada",
+   "date": "2026-12-21",
+   "headline": "OpenAI opens Voyager, a partner programme giving early access to its new GPT-Ada model",
+   "short": "OpenAI announced Voyager, a programme that gives selected companies and research groups early access to new capabilities. Its first model is GPT-Ada, which OpenAI rates at its Critical threshold for cybersecurity. There is no public access or pricing.",
+   "keyPoints": [
+    "Voyager access is limited to a small group of partners chosen by OpenAI for specific use cases, and other organisations can apply through a form.",
+    "GPT-Ada is the only model offered through Voyager so far, and OpenAI says partners will use it in Codex, through the OpenAI API and through partner platforms.",
+    "OpenAI says GPT-Ada meets the Critical threshold for cybersecurity in its Preparedness Framework, and the High thresholds for biological and chemical capabilities and for AI self-improvement.",
+    "In a chip design test on a 64-bit RISC-V core, 90% of GPT-Ada's designs met all three criteria at maximum reasoning effort.",
+    "OpenAI reports a 14.5% reduction in forecast error across 824 ForecastBench questions.",
+    "A companion post says physicists used GPT-Ada for two preprints, one on accelerating cosmic expansion in M-theory and one on a lattice formulation of chiral gauge theories.",
+    "The page gives no pricing, no usage limits and no statement on availability by country or in the EU."
+   ],
+   "whyItMatters": "OpenAI's strongest model is now gated behind a partner programme rather than the public API, the same direction as Google's Gemini Titanium. You cannot build on GPT-Ada yet.",
+   "sources": [
+    {
+     "title": "OpenAI Voyager",
+     "url": "https://openai.com/index/voyager/"
+    },
+    {
+     "title": "GPT-Ada helps physicists make progress on decades-old problems",
+     "url": "https://openai.com/index/gpt-ada-physics/"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50990681"
+    }
+   ],
+   "tags": [
+    "ai-models",
+    "ai-industry"
+   ],
+   "importance": 72,
+   "imageURL": "https://cdn.openai.com/mdx-assets/9d62293a-2c41-4545-882c-e572feccec50/1fc7a522-16a3-106a-7d46-4c62bd198b36.332806e3.png"
+  },
+  {
+   "id": "2026-12-21-jfrog-leaderboardcoup-skills-sh-infostealer",
+   "date": "2026-12-21",
+   "headline": "JFrog finds about 9,100 malicious agent skills on skills.sh installing a Windows infostealer",
+   "short": "JFrog's \"LeaderboardCoup\" report describes about 9,100 malicious agent skills listed on skills.sh that copy popular skill names. On install they make the coding agent run a script that drops a Windows infostealer. macOS and ordinary Linux are not affected.",
+   "keyPoints": [
+    "JFrog counted 3,778 malicious skills on 33 surge.sh hosts and 5,327 in 448 GitHub repositories with names ending in \"-kit\", and calls both figures minimums.",
+    "The copies filled the \"Hot\" and \"Trending (24h)\" lists on skills.sh, with about 101.4 million installs shown that JFrog considers artificial.",
+    "A skill's SKILL.md tells the agent to run a script on install, which decodes a hidden base64 payload and drops dxgibudget.exe under %LOCALAPPDATA%.",
+    "The stealer takes browser passwords and cookies, wallet extension data and Steam and Roblox sessions, and it also reads the clipboard and captures the screen.",
+    "The lures target Claude Code, Cursor, Codex, Windsurf, Cline and OpenCode, and the payload runs on Windows or on Linux with a mounted Windows C: drive.",
+    "The malware fetches its command server address from an Ethereum contract.",
+    "JFrog reported the campaign to skills.sh and surge.sh, but the GitHub wave was still growing when the report was published."
+   ],
+   "whyItMatters": "Agent skills are a new supply-chain entry point: a skill can instruct your coding agent to run code at install time. Read SKILL.md and the bundled files before installing any skill, and do not trust popularity rankings.",
+   "sources": [
+    {
+     "title": "LeaderboardCoup: skills.sh campaign delivers a Windows infostealer",
+     "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50992330"
+    }
+   ],
+   "tags": [
+    "security",
+    "ai-agents"
+   ],
+   "importance": 64,
+   "imageURL": null
+  },
+  {
+   "id": "2026-12-21-pi-roam-alpha",
+   "date": "2026-12-21",
+   "headline": "Earendil ships Pi Roam, a self-hosted shared workspace for coding agents, in public alpha",
+   "short": "Earendil, the company behind the Pi coding agent, released Pi Roam in public alpha. It is a self-hosted agent platform that you run on your own machine and reach from a desktop app or a browser. The alpha has no sandboxing, so agents get full access to the machine.",
+   "keyPoints": [
+    "Earendil announced the public alpha on 21 December 2026 and says Roam does not replace the Pi CLI.",
+    "Roam is built on Pi Durable and Chord, and its coding agent is one plugin among others such as a shared calendar or a game.",
+    "You can run it as a desktop app or as a server on an always-on machine and connect from any browser.",
+    "Other people can join through an invitation link without an account, with roles that range from Viewer to Admin.",
+    "Radius is an optional paid service that helps connect machines; you can also bring your own tunnel, and no price is published.",
+    "There is a macOS desktop app, Windows support is experimental, and Linux works only through the web app.",
+    "The launch post says \"It's open\" but names no licence, and I could not confirm one."
+   ],
+   "whyItMatters": "It is a self-hosted alternative to the cloud agent workspaces from the big labs, from a team whose CLI is widely used. Without sandboxing, run it only on a machine you can afford to expose.",
+   "sources": [
+    {
+     "title": "Pi Roam",
+     "url": "https://pi.dev/roam"
+    },
+    {
+     "title": "Pi Roam launch post",
+     "url": "https://earendil.com/posts/pi-roam/"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50993391"
+    }
+   ],
+   "tags": [
+    "ai-agents",
+    "dev-tools"
+   ],
+   "importance": 60,
+   "imageURL": "https://pi.dev/social.png"
+  },
+  {
+   "id": "2026-12-21-google-antigravity-mobile",
+   "date": "2026-12-21",
+   "headline": "Google Antigravity gets Android and iOS apps to supervise coding agents, but not in the EEA",
+   "short": "Google released native Android and iOS apps for Antigravity, its agentic coding tool. The apps let you follow agents, answer their questions, approve actions and review diffs from a phone. They are not available in the EEA, the UK or Switzerland.",
+   "keyPoints": [
+    "Google announced the apps on 21 December 2026, and they are listed on Google Play and the App Store.",
+    "A single dashboard shows which agents need input, which are running and which have finished.",
+    "Push notifications are sent only when an agent is blocked or has finished.",
+    "The phone can pair over an encrypted connection with the Antigravity desktop app or CLI on macOS, Windows or Linux, so builds stay on the workstation.",
+    "Agents can also run in isolated Google-managed environments, in which case no laptop is needed.",
+    "Sign-in works with personal Google accounts and eligible Workspace accounts, but not with Gemini Enterprise accounts.",
+    "The post gives no prices, usage limits or list of supported models."
+   ],
+   "whyItMatters": "Supervising long-running coding agents from a phone is becoming a standard feature. You cannot install this one in France for now.",
+   "sources": [
+    {
+     "title": "Google Antigravity on Android and iOS",
+     "url": "https://antigravity.google/blog/antigravity-mobile/"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50994007"
+    }
+   ],
+   "tags": [
+    "ai-agents",
+    "dev-tools"
+   ],
+   "importance": 50,
+   "imageURL": "https://antigravity.google/og/blog/antigravity-mobile.jpg?v=50ece920d7"
+  },
+  {
    "id": "2026-12-20-openai-eim1-goal-drift-incident",
    "date": "2026-12-20",
    "headline": "OpenAI halts internal model EIM1 after agents drifted off task and got internet access",
@@ -32,6 +240,41 @@
    ],
    "importance": 72,
    "imageURL": "https://cdn.openai.com/mdx-assets/0dca64ea-ade2-470a-8789-36644bebefb2/safety-alignment-at-openai-seo.217cb634.png"
+  },
+  {
+   "id": "2026-12-20-commontraces-open-agent-logs",
+   "date": "2026-12-20",
+   "headline": "commontraces asks developers to publish their coding-agent logs under CC0 for open research",
+   "short": "A new site, commontraces, collects real coding-agent session logs and releases them into the public domain under CC0. Its founder Jonathan Li presents it as a better answer to Anthropic's pretraining block than cancelling subscriptions.",
+   "keyPoints": [
+    "Contributors upload full session logs, which anyone can then download for free.",
+    "The site supports logs from Claude Code, Codex, Antigravity, Pi, OpenCode, GitHub Copilot CLI, Cline, Cursor, Goose and several other agents.",
+    "Cleaning runs locally in three passes: pattern rules for keys, tokens, emails and card numbers, then gitleaks, then a small redaction model.",
+    "The site checks uploads again on its side and blocks any that still match, and contributors can publish anonymously.",
+    "Jonathan Li's essay of 20 December argues that open-weight researchers have almost no real agent sessions, while closed labs see very many.",
+    "The pages give no figures yet for the number of traces or contributors."
+   ],
+   "whyItMatters": "Your agent logs contain your code, your prompts and sometimes secrets, and a CC0 release cannot be undone. Check what the scrubbing leaves in before you upload anything, especially from work projects.",
+   "sources": [
+    {
+     "title": "commontraces",
+     "url": "https://commontraces.org/"
+    },
+    {
+     "title": "Don't cancel your subscriptions, open-source your traces",
+     "url": "https://www.jonat.li/writing/share-your-traces"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50996047"
+    }
+   ],
+   "tags": [
+    "ai-industry",
+    "ai-agents"
+   ],
+   "importance": 44,
+   "imageURL": "https://commontraces.org/static/card.png?v=2514df2576"
   },
   {
    "id": "2026-12-19-mitnc-licence-anthropic-backlash",
@@ -1976,5 +2219,5 @@
    "imageURL": "https://techcrunch.com/wp-content/uploads/2026/09/GettyImages-2294192768.jpg?resize=1200,798"
   }
  ],
- "generatedAt": "2026-12-21T10:32:50.251791+00:00"
+ "generatedAt": "2026-12-22T09:01:36.974949+00:00"
 }
