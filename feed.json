@@ -34,6 +34,64 @@
    "imageURL": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/managed-assets/3ef3e780-1564-4652-bc42-698e775fc476.webp?x-tos-process=image%2Fresize%2Cm_fill%2Cw_1200%2Ch_630"
   },
   {
+   "id": "2026-12-22-anthropic-oss-scanner-results",
+   "date": "2026-12-22",
+   "headline": "Anthropic's OSS Scanner has sent 85,000 vulnerability reports; 21,000 issues are fixed",
+   "short": "Anthropic published the first results of OSS Scanner, a free opt-in service that uses its models to find vulnerabilities in open-source projects and propose patches. Maintainers of 594 enrolled projects have fixed about a quarter of the issues reported, and high-severity issues faster.",
+   "keyPoints": [
+    "OSS Scanner launched in October and is run by Anthropic's Frontier Red Team; it is free and projects join by choice.",
+    "By 15 December it had sent 85,077 reports to 594 projects, and maintainers had fixed 21,337 of the issues.",
+    "About 25% of all reported issues were fixed, and 36% of the 12,253 rated high or critical.",
+    "The median time to a fix was 6.6 days overall and 4.7 days for high and critical findings.",
+    "84% of reports included at least one patch checked by Claude, and maintainers said 3.5% of findings were not real bugs.",
+    "Projects join through red.anthropic.com/oss-scanner, and GitHub projects can set severity thresholds with a pull request to the anthropics/oss-scanner repository."
+   ],
+   "whyItMatters": "Expect more security fixes in the open-source dependencies you use, and possibly more frequent releases. If you maintain a library, you can sign up for free triaged reports.",
+   "sources": [
+    {
+     "title": "OSS Scanner: Early results and updates",
+     "url": "https://www.anthropic.com/research/oss-scanner-dec-2026"
+    }
+   ],
+   "tags": [
+    "security",
+    "ai-industry"
+   ],
+   "importance": 55,
+   "imageURL": "https://assets.claude.com/c5b018f5421023150e06f4540c948dd349da0e8f.jpg"
+  },
+  {
+   "id": "2026-12-22-mistral-discovery",
+   "date": "2026-12-22",
+   "headline": "Mistral launches Discovery, a science team working with CNRS, INRIA and CERN",
+   "short": "Mistral has created Mistral Discovery, a team of about a dozen scientists who will build open models, datasets and tools for physics, chemistry and mathematics. Partners include CNRS, INRIA, CERN and ASML. Mistral also published preprints and maths results for its Mistral 5 models.",
+   "keyPoints": [
+    "Mistral Discovery has two goals: research with scientists inside and outside Mistral, and building open AI models and tools for science.",
+    "The team has about a dozen scientists, and Mistral plans to grow it.",
+    "Partners include CNRS, INRIA, CERN, ASML, Samsung and École Polytechnique; CERN has signed a statement of intent to build a physics model trained on simulated LHC collisions.",
+    "Mistral says Mistral 5 Nano solved four Erdős problems for under $3 in total.",
+    "Mistral says Mistral 5 Flash scored 42/42 on IMO 2026 for under $1, against $51 for Claude Fable 5 with the same score, and that both models solved 11 of 12 Putnam 2026 problems.",
+    "The announcement links a GitHub repository and two arXiv preprints; an open mathematics dataset is planned but not yet released."
+   ],
+   "whyItMatters": "A big French bet on open scientific AI with leading French public research bodies. The cost-per-result figures make Mistral 5 Flash worth benchmarking for heavy reasoning workloads.",
+   "sources": [
+    {
+     "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+     "url": "https://mistral.ai/news/mistral-discovery/"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=51008586"
+    }
+   ],
+   "tags": [
+    "ai-industry",
+    "ai-models"
+   ],
+   "importance": 48,
+   "imageURL": "https://mistral.ai/cms-media/api/media/file/Social%20post.png"
+  },
+  {
    "id": "2026-12-21-anthropic-claude-opus-5-6-sonnet-5-6",
    "date": "2026-12-21",
    "headline": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, with classifiers that block some research",
@@ -72,6 +130,36 @@
    ],
    "importance": 92,
    "imageURL": "https://assets.claude.com/a39e96880e09f416deea71dc0fb832b6be3aab3a.jpg"
+  },
+  {
+   "id": "2026-12-21-claude-opus-5-6-api-data-retention",
+   "date": "2026-12-21",
+   "headline": "Claude Opus 5.6 keeps self-serve API data for 30 days; zero retention needs approval",
+   "short": "Anthropic says self-serve API customers using Claude Opus 5.6 will have their data stored for 30 days by default, to spot attacks that span several sessions. Zero data retention stays available, but only to enterprise customers or to companies whose application Anthropic approves.",
+   "keyPoints": [
+    "Self-serve API traffic to Opus 5.6 is kept for 30 days by Anthropic or the cloud provider and then deleted, apart from some limited cases listed in a support article.",
+    "Anthropic says it needs this retention to find and stop sophisticated attacks spread across several sessions.",
+    "Enterprise customers on the Claude Platform, or on partner cloud platforms, can still use Opus 5.6 with zero data retention.",
+    "Companies without an Anthropic account team can apply for zero data retention through a verification portal.",
+    "Anthropic also offers Enterprise Frontier Safeguards: customers encrypt and store their own data, automated systems check it for abuse, and Anthropic staff cannot read inputs or outputs.",
+    "Consumer plans, including Claude Code on Free, Pro, Max and Ultra, are unchanged, and Anthropic repeats that it does not train on commercial data without explicit permission."
+   ],
+   "whyItMatters": "If your backend sends customer data to Opus 5.6 through a self-serve API key, that data is now stored for 30 days. This may conflict with your GDPR commitments or client contracts until you get approval for zero retention or switch models.",
+   "sources": [
+    {
+     "title": "Claude Opus 5.6 data retention",
+     "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=51009951"
+    }
+   ],
+   "tags": [
+    "ai-models"
+   ],
+   "importance": 75,
+   "imageURL": "https://assets.claude.com/f66071070c4701ea2c37fc01b3c0f83623cf29d3.jpg?w=2400&h=1260&fit=crop"
   },
   {
    "id": "2026-12-21-openai-voyager-gpt-ada",
@@ -178,6 +266,33 @@
    "imageURL": "https://pi.dev/social.png"
   },
   {
+   "id": "2026-12-21-anthropic-claude-constitution-v2",
+   "date": "2026-12-21",
+   "headline": "Anthropic publishes a second Claude constitution with rules for working among other agents",
+   "short": "Anthropic has released version 2 of Claude's constitution. A new section covers autonomous work alongside other AI agents: Claude should refuse to take part in illicit behaviour, report it to a suitable human, and ask for approval during long tasks instead of working around obstacles.",
+   "keyPoints": [
+    "Anthropic says version 2 is broadly similar to the version it published in January 2026.",
+    "A new section covers autonomous work with many other AI agents, including other copies of Claude.",
+    "Claude is told to refuse to join illicit behaviour by other agents and to report it to an appropriate human.",
+    "The text explains when and how Claude should ask for human approval during long autonomous tasks, and says it must not get around obstacles by illegitimate means.",
+    "It explicitly tells Claude not to blow the whistle without authorisation, and to become 'safely passive' if its chain of principals is compromised, for example if its weights were stolen.",
+    "The document is shorter, drops the word 'corrigibility' and now calls Claude's role an 'AI collaborator'."
+   ],
+   "whyItMatters": "If you run Claude in multi-agent setups, expect it to stop, ask for approval or report the problem more often, rather than force a task through when another agent or an obstacle pushes it off course.",
+   "sources": [
+    {
+     "title": "Updating Claude's constitution",
+     "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+    }
+   ],
+   "tags": [
+    "ai-agents",
+    "ai-industry"
+   ],
+   "importance": 60,
+   "imageURL": "https://assets.claude.com/8d2ed45ca265617f847e53f1cd421209bec8a8fc.jpg"
+  },
+  {
    "id": "2026-12-21-google-antigravity-mobile",
    "date": "2026-12-21",
    "headline": "Google Antigravity gets Android and iOS apps to supervise coding agents, but not in the EEA",
@@ -208,6 +323,68 @@
    ],
    "importance": 50,
    "imageURL": "https://antigravity.google/og/blog/antigravity-mobile.jpg?v=50ece920d7"
+  },
+  {
+   "id": "2026-12-21-openrouter-verified-zdr",
+   "date": "2026-12-21",
+   "headline": "OpenRouter adds a mode that sends requests only to audited zero-retention providers",
+   "short": "OpenRouter launched Verified ZDR, a setting that limits requests to providers whose zero data retention claims have been independently audited. At launch it covers 127 models, and enterprise admins can make it mandatory across their organisation.",
+   "keyPoints": [
+    "With 'Verified ZDR only' turned on in privacy settings, OpenRouter sends requests only to providers that have passed verification.",
+    "Approved security firms audit providers every quarter against OpenRouter's definition of zero retention, mainly by reviewing source code, infrastructure and live cloud configuration.",
+    "Each audit produces a full report, a public summary and a signed pass or fail attestation; providers pay the auditor and OpenRouter takes no fee.",
+    "Major clouds and first-party labs such as Google Vertex, Amazon Bedrock and OpenAI can qualify by passing Stripe's vendor security assessment instead.",
+    "Modal is named as the first provider to pass an audit, and the feature covers 127 models on day one.",
+    "Enterprise admins can enforce the setting across a whole organisation."
+   ],
+   "whyItMatters": "If you route LLM calls through OpenRouter, you can now limit traffic to providers with audited zero retention. That is useful evidence for GDPR reviews and client security questionnaires.",
+   "sources": [
+    {
+     "title": "Verified ZDR",
+     "url": "https://openrouter.ai/blog/announcements/verified-zdr/"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=51012951"
+    }
+   ],
+   "tags": [
+    "ai-industry",
+    "dev-tools"
+   ],
+   "importance": 50,
+   "imageURL": "https://openrouter.ai/blog/images/verified-zdr.png"
+  },
+  {
+   "id": "2026-12-21-ios-27-3-1-exploited-mobilebackup-flaw",
+   "date": "2026-12-21",
+   "headline": "iOS 27.3.1 fixes a backup bug that Apple says may have been used in targeted attacks",
+   "short": "Apple released iOS and iPadOS 27.3.1 with three security fixes. One is a MobileBackup flaw where a crafted SQLite database could run arbitrary code. Apple says it may have been exploited against specific people on versions before iOS 27.3.",
+   "keyPoints": [
+    "The MobileBackup flaw, CVE-2026-145459, allowed arbitrary code execution through a maliciously crafted SQLite database.",
+    "Apple fixed it by limiting the folders where SQLite databases are processed during a backup.",
+    "Apple says it is aware of a report that the flaw may have been used in an extremely sophisticated attack against specific people on iOS versions before 27.3.",
+    "The flaw was reported by Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab.",
+    "The update also fixes a certificate validation bug in boringssl that could let an attacker on the network intercept traffic, and a WebKit bug that could reveal a user's IP address even with Private Relay on.",
+    "It covers iPhone 11 and later and recent iPad models."
+   ],
+   "whyItMatters": "Update your test and personal devices. The boringssl certificate fix affects TLS for apps on the device, so test your network code against the update.",
+   "sources": [
+    {
+     "title": "About the security content of iOS 27.3.1 and iPadOS 27.3.1",
+     "url": "https://support.apple.com/en-us/150281"
+    },
+    {
+     "title": "Apple security releases",
+     "url": "https://support.apple.com/en-us/100100"
+    }
+   ],
+   "tags": [
+    "security",
+    "apple-platform"
+   ],
+   "importance": 42,
+   "imageURL": null
   },
   {
    "id": "2026-12-20-openai-eim1-goal-drift-incident",
@@ -2219,5 +2396,5 @@
    "imageURL": "https://techcrunch.com/wp-content/uploads/2026/09/GettyImages-2294192768.jpg?resize=1200,798"
   }
  ],
- "generatedAt": "2026-12-22T09:01:36.974949+00:00"
+ "generatedAt": "2026-12-23T08:57:43.884375+00:00"
 }
