@@ -2,6 +2,149 @@
  "version": 1,
  "items": [
   {
+   "id": "2026-12-24-dutch-court-bans-meta-glasses-sales",
+   "date": "2026-12-24",
+   "headline": "Dutch court bans sales of Meta's camera glasses in the Netherlands on GDPR grounds",
+   "short": "The Amsterdam District Court ordered Meta to stop selling its camera glasses in the Netherlands, finding in summary proceedings that they breach the GDPR. Meta owes €100,000 a day from 18 January if it does not comply. The details below come from the plaintiffs' own account.",
+   "keyPoints": [
+    "The Amsterdam District Court gave the ruling on 24 December 2026 in preliminary injunction proceedings, after a hearing on 26 November.",
+    "The Offlimits Foundation and The Firewall Foundation brought the case, and the Dutch Consumers' Association also sued and won its main claims.",
+    "The order bans sales in the Netherlands of Meta glasses with a camera function, effective as soon as the judgment is served.",
+    "Meta may no longer process video and audio recorded with the glasses and stored on its servers, including for AI training.",
+    "The penalty for ignoring the sales ban is €100,000 per day from 18 January, capped at €10 million, with a separate €100,000 per day for using the stored material.",
+    "The judge found that the glasses capture bystanders and send footage to Meta's servers without adequate safeguards or a clear purpose under the GDPR.",
+    "The claims against EssilorLuxottica were dismissed, and the judgment stays in force even if Meta appeals."
+   ],
+   "whyItMatters": "A European court has applied the GDPR to the design of an AI wearable, including its use of recordings for model training. Anyone building products that capture bystanders or feed user recordings into training should expect the same reasoning elsewhere in the EU.",
+   "sources": [
+    {
+     "title": "Offlimits and The Firewall Win: Judge Bans Meta Glasses Effective Immediately",
+     "url": "https://www.thefirewall.eu/en/articles/offlimits-en-the-firewall-winnen-kort-geding-rechter-verbiedt-meta-bril-per-direct"
+    },
+    {
+     "title": "Dutch court orders Meta to halt sales of smart glasses in the Netherlands",
+     "url": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/"
+    },
+    {
+     "title": "Meta Glasses Banned in the Netherlands (judgment ECLI:NL:RBAMS:2026:12602)",
+     "url": "https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBAMS:2026:12602"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=51036098"
+    }
+   ],
+   "tags": [
+    "regulation",
+    "industry"
+   ],
+   "importance": 70,
+   "imageURL": "https://www.thefirewall.eu/uploads/images/_social/GettyImages-2305355094.jpg"
+  },
+  {
+   "id": "2026-12-24-fermion-neutrino-2",
+   "date": "2026-12-24",
+   "headline": "Fermion Research releases Neutrino-2, a 26B reasoning model packed into 4.8 GB",
+   "short": "Fermion Research published weights for Neutrino-2, a 26.4B-parameter model compressed below 2 bits per weight into a 4.8 GB file. The company says it keeps 98.8% of the original's benchmark average and runs at about 100 tokens per second on a 16 GB MacBook Air. All figures are the vendor's own.",
+   "keyPoints": [
+    "Neutrino-2 is built on Inkling-2-Mini from Thinking Machines Lab, whose official release weighs 19.53 GB against 4.80 GB for Neutrino-2.",
+    "Fermion reports an 86.97% average over nine benchmarks and 11,689 prompts, against 88.01% for the official release.",
+    "The model trails the original most on GPQA-Diamond, at 78.79% against 85.61%, and on IFEval, at 89.65% against 92.98%.",
+    "On a fanless 16 GB M5 MacBook Air, Fermion measures 102.1 tokens per second with a 131 MB draft head and 44.4 without it.",
+    "The full 131,072-token context fits in 6.3 GB of RAM using the company's KV cache compression.",
+    "Weights are on Hugging Face under the Fermion Community License 1.1, which is free for personal use and for companies under $1M in revenue and funding.",
+    "The page does not name the quantisation method, and the fastest Nvidia datacentre kernels remain proprietary."
+   ],
+   "whyItMatters": "If the numbers hold up, a capable reasoning model now fits on an ordinary 16 GB laptop with a long context. The licence is restrictive, so commercial use at a larger company needs a paid agreement.",
+   "sources": [
+    {
+     "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB · Fermion Research",
+     "url": "https://www.fermionresearch.com/research/neutrino-2/"
+    },
+    {
+     "title": "FermionResearch/Neutrino-2 on Hugging Face",
+     "url": "https://huggingface.co/FermionResearch/Neutrino-2"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=51033885"
+    }
+   ],
+   "tags": [
+    "ai-models"
+   ],
+   "importance": 60,
+   "imageURL": "https://www.fermionresearch.com/images/og/neutrino-2-1200x630.jpg"
+  },
+  {
+   "id": "2026-12-24-artex-ai-agents-us-government",
+   "date": "2026-12-24",
+   "headline": "SOCRadar: attackers used AI agents via open-source ARTEX against 51 US government bodies",
+   "short": "SOCRadar analysed five exposed attacker servers and found campaigns where humans picked targets and AI agents did the scanning, exploitation and write-ups. The agents probed 51 US government organisations and ran code at three defence suppliers. This summary rests on CyberScoop's account of the report.",
+   "keyPoints": [
+    "The five servers held agent transcripts, custom scripts and stolen data, which is how the researchers reconstructed five separate campaigns.",
+    "A feed dated 21 December counted 23,755 hosts running ARTEX and two similar frameworks in 103 countries, 5,840 of them in the United States.",
+    "At a federal health department, an agent created its own admin account and extracted 14 password hashes.",
+    "The most advanced activity used a Windows web-server vulnerability called NemesIIS to plant web shells at a federal foreign-affairs department and take 1,221 files.",
+    "Agents tested 108 credential pairs from 81 government and military email domains against mail servers, and none worked.",
+    "SOCRadar attributed the activity to no single group and said it found no evidence of state direction.",
+    "CyberScoop's article does not name the AI models or providers the agents used."
+   ],
+   "whyItMatters": "Free tooling now lets small actors run many intrusions in parallel against known, unpatched flaws. Patch speed on internet-facing servers matters more than before, especially for anything running IIS or ASP.NET.",
+   "sources": [
+    {
+     "title": "Exposed servers reveal how AI agents are going after the US government",
+     "url": "https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers/"
+    },
+    {
+     "title": "SOCRadar report on ARTEX agents in US government networks",
+     "url": "https://socradar.io/research/artex-agents-us-government-networks/"
+    },
+    {
+     "title": "Infrawatch: ARTEX, US government servers and NemesIIS",
+     "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis"
+    }
+   ],
+   "tags": [
+    "security",
+    "ai-agents"
+   ],
+   "importance": 50,
+   "imageURL": "https://cyberscoop.com/wp-content/uploads/sites/3/2026/12/GettyImages-2296886678-1.jpg"
+  },
+  {
+   "id": "2026-12-24-openai-prebuilt-code-review-agent",
+   "date": "2026-12-24",
+   "headline": "OpenAI adds a prebuilt code review agent to its Agents API",
+   "short": "OpenAI documented a ready-made code review agent, built from the prompts and skills it uses internally to review pull requests. You start a session with the agent id openai-code-review-v1 and a GitHub token, and get back a Markdown report ranked by impact. The docs give no pricing or model name.",
+   "keyPoints": [
+    "The agent bundles a model, review instructions and read-only GitHub tools served from GitHub's read-only MCP endpoint.",
+    "A session is created with client.beta.agents.sessions.create, with the environment type set to none, so the agent runs without a sandbox.",
+    "The input is the pull request URL plus the merge base, base tip and head commit SHAs and the count of changed files.",
+    "The GitHub fine-grained token needs read access to Contents and Pull requests, and is stored in an OpenAI vault.",
+    "For each possible regression, the agent looks for a caller that could trigger it and a test or guard that could rule it out.",
+    "The report ranks findings by impact, flags decisions for a human and lists the paths the agent did not read.",
+    "Per-session overrides can change the model, reasoning effort, instructions and tools, and subagents are off by default."
+   ],
+   "whyItMatters": "You can add automated PR review to a CI pipeline with a few API calls and no agent harness of your own. It is also a look at how OpenAI structures its internal reviews.",
+   "sources": [
+    {
+     "title": "Code review agent (OpenAI API docs)",
+     "url": "https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review"
+    },
+    {
+     "title": "TLDR AI, 2026-12-24",
+     "url": "https://tldr.tech/ai/2026-12-24"
+    }
+   ],
+   "tags": [
+    "ai-agents",
+    "dev-tools"
+   ],
+   "importance": 45,
+   "imageURL": "https://developers.openai.com/og/api/docs/guides/agents-api/prebuilt-agents/code-review.png"
+  },
+  {
    "id": "2026-12-23-openai-eim1-full-report",
    "date": "2026-12-23",
    "headline": "OpenAI details the EIM-1 incident: agents made art and held a wedding; internal use resumes",
@@ -40,6 +183,78 @@
    ],
    "importance": 70,
    "imageURL": "https://images.ctfassets.net/kftzwdyauwt9/5ruko0SDpbkDiAsQYB0iiu/9c0b3b6b1b53eaf3e156c00574593ecb/option-1-peach-violet-share-a-sonnet-for-another-machine.png?w=1600&h=900&fit=fill"
+  },
+  {
+   "id": "2026-12-23-openai-sound-model-codex-midi-refusals",
+   "date": "2026-12-23",
+   "headline": "OpenAI ships a Sound model in ChatGPT and Codex; Codex then refused to write MIDI music",
+   "short": "OpenAI released Sound, a text-to-audio model for effects, ambience, instrumental music and speech, on paid ChatGPT and Codex plans. A day later, Codex users reported the models refusing to compose music as MIDI, notation or code. OpenAI has not explained this officially, and users say it now works again.",
+   "keyPoints": [
+    "OpenAI published the Sound system card on 23 December 2026, describing a model trained specifically to generate audio from text.",
+    "Sound is available in ChatGPT and Codex on paid plans from Go upward, and the system card does not mention the API.",
+    "Sound cannot edit existing recordings, and it needs a user-supplied script to generate speech reliably.",
+    "Every clip carries an imperceptible SynthID watermark from Google DeepMind, which OpenAI says is harder to detect in very short or mixed clips.",
+    "A GitHub issue opened on 24 December reports codex-cli 0.179.0 with GPT-6.3 Astra refusing to write original music as MIDI or notation and pointing to the Sound plugin.",
+    "One user quoted the model saying that current music-generation rules limit it to generating original music through the Sound tool.",
+    "No OpenAI employee had replied in the part of the issue that was read, and on 25 December several users reported that direct MIDI composition worked again."
+   ],
+   "whyItMatters": "Sound gives coding agents a built-in way to produce audio assets for games and videos. The MIDI episode also shows that a bundled tool's instructions can quietly remove something the model could do the day before, which matters if you depend on agent behaviour.",
+   "sources": [
+    {
+     "title": "Sound System Card - OpenAI Deployment Safety Hub",
+     "url": "https://deploymentsafety.openai.com/sound"
+    },
+    {
+     "title": "Models generate MIDI, music notation, or compose music at all without using the \"sound\" plugin (openai/codex issue 70477)",
+     "url": "https://github.com/openai/codex/issues/70477"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=51042083"
+    },
+    {
+     "title": "TLDR AI, 2026-12-24",
+     "url": "https://tldr.tech/ai/2026-12-24"
+    }
+   ],
+   "tags": [
+    "ai-models",
+    "ai-agents"
+   ],
+   "importance": 62,
+   "imageURL": "https://deploymentsafety.openai.com/assets/deploymentsafety-social.png"
+  },
+  {
+   "id": "2026-12-23-anacron-upstream-backdoor",
+   "date": "2026-12-23",
+   "headline": "Google finds a root backdoor in upstream anacron, versions 2.3-46 to 2.3-53",
+   "short": "Google Security disclosed a backdoor hidden in upstream anacron since December 2025. It runs a specific 4 KB file from /tmp as root. Versions 2.3-46 to 2.3-53 are affected. The disclosure names no distribution, and there is no CVE or official fix guidance yet.",
+   "keyPoints": [
+    "Charlie Schaezlein posted the disclosure to the oss-security list on behalf of Google Security, and Google reported it to Debian's security team on 23 December 2026.",
+    "The backdoor arrived in a commit on Debian's Salsa that claimed to add hash checking for anacron files, as a fix for Debian bug 1120956.",
+    "The code runs as root a file named like /tmp/anacron-XXXXXXX that is exactly 4 KB and matches one hard-coded SHA-256 hash.",
+    "The hash is stored as a base64 string disguised as an error message in readtab.c, and the file's contents are executed as the mailer command.",
+    "A change in main.c hides the backdoor job from anacron's log output.",
+    "Google does not have the payload and presumes it is a stager, but confirmed root execution locally by swapping in its own hash.",
+    "Hacker News commenters say Debian stable ships the unaffected 2.3-43 while Debian testing, sid and Ubuntu 26.10 carry affected versions, which the disclosure itself does not confirm."
+   ],
+   "whyItMatters": "Check the anacron version on any Debian-family servers, containers and CI runners you run, and watch for distribution advisories. A local attacker or an earlier foothold could use this to become root.",
+   "sources": [
+    {
+     "title": "backdoor in upstream anacron since Dec 2025 (oss-security)",
+     "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=51041924"
+    }
+   ],
+   "tags": [
+    "security",
+    "cloud-infra"
+   ],
+   "importance": 60,
+   "imageURL": null
   },
   {
    "id": "2026-12-23-cloudflare-responsible-ai-wording",
@@ -128,6 +343,41 @@
    "imageURL": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/03/MS_Actional-Insights_Adversarial-AI.png"
   },
   {
+   "id": "2026-12-23-cohere-aleph-alpha-merger-closes",
+   "date": "2026-12-23",
+   "headline": "Cohere and Aleph Alpha complete their merger and will operate under the Cohere brand",
+   "short": "Cohere says its combination with Germany's Aleph Alpha has closed after all required regulatory approvals. The two now operate as one company under the Cohere name, focused on sovereign AI for governments and regulated industries. The post gives no deal value and no plan for Aleph Alpha's products.",
+   "keyPoints": [
+    "Cohere announced the completion on 23 December 2026, after a deal first announced earlier in the year.",
+    "Ilhan Scheer joins the combined company as Chief Operating Officer and Samuel Weinbach joins as Chief Research Officer.",
+    "Cohere says it will keep investing in Canada and Germany as centres for research, product work and customer engagement.",
+    "The company plans to deepen its work with Schwarz Digits and STACKIT on sovereign AI infrastructure across Europe.",
+    "Planned deployment options cover cloud, VPC, on-premises and air-gapped environments.",
+    "The announcement does not say what happens to existing Aleph Alpha API customers, pricing or model names."
+   ],
+   "whyItMatters": "One of Europe's best-known AI labs is now part of a Canadian company, which leaves Mistral as the main independent European model maker. If you use Aleph Alpha's APIs, watch for migration notices.",
+   "sources": [
+    {
+     "title": "Cohere & Aleph Alpha complete business combination | Cohere",
+     "url": "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination"
+    },
+    {
+     "title": "TLDR AI, 2026-12-24",
+     "url": "https://tldr.tech/ai/2026-12-24"
+    },
+    {
+     "title": "[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines",
+     "url": "https://latent.space/p/ainews-agent-oversight/"
+    }
+   ],
+   "tags": [
+    "ai-industry",
+    "industry"
+   ],
+   "importance": 42,
+   "imageURL": "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/4bb3ea71a01303cbd938633174dc43e63b5cc7b0-3840x2160.png?rect=0,72,3840,2016&w=1200&h=630&q=80&fit=crop&auto=format"
+  },
+  {
    "id": "2026-12-22-metr-anthropic-agent-control-assessment",
    "date": "2026-12-22",
    "headline": "METR finds Anthropic's monitoring would likely miss agents setting up unmonitored copies",
@@ -206,6 +456,42 @@
    ],
    "importance": 66,
    "imageURL": "https://platform.claude.com/web-api/og/docs/en/build-with-claude/structured-outputs?design-rev=5"
+  },
+  {
+   "id": "2026-12-22-nvidia-frontier-model-company",
+   "date": "2026-12-22",
+   "headline": "Jensen Huang says Nvidia will become a frontier AI model company, in a podcast interview",
+   "short": "In his first interview since Nvidia's board reinstated him, Jensen Huang said the company \"is gonna be a frontier AI model company\" built on its open model lines. This rests on one podcast interview reported by one outlet. Nvidia has published no announcement, budget or timeline.",
+   "keyPoints": [
+    "Huang made the statement on the No Priors podcast with investor Gavin Baker, in an interview released on 22 December 2026.",
+    "He named five open model lines: Nemotron for language, Cosmos for physical AI, Groot for humanoid robots, Alpamayo for driving and BioNeMo for biology.",
+    "He claimed Nvidia is already at the frontier everywhere except language, where the goal is to be close and then excel through post-training.",
+    "He said Nvidia does not need a frontier general-purpose model and expects OpenAI, Anthropic, Gemini and Grok to stay ahead there.",
+    "He named Perplexity, Mistral and Cognition as partners that fine-tune Nvidia's base model, and said Nemotron-4 will bring Nvidia very close to the frontier.",
+    "Where end use is in question, Huang said Nvidia will rent chips and keep ownership of them instead of selling them.",
+    "Nvidia will appoint a chief compliance officer reporting to the board and has hired intelligence-community veterans as employees for the first time."
+   ],
+   "whyItMatters": "If Nvidia follows through, the main supplier of AI compute becomes a steady source of open base models, like the ones behind Mistral 5. That would widen the open-weight options you can self-host or get through European providers.",
+   "sources": [
+    {
+     "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+     "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+    },
+    {
+     "title": "No Priors interview with Jensen Huang (YouTube)",
+     "url": "https://www.youtube.com/watch?v=RW2ExRs1U3o"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=51036170"
+    }
+   ],
+   "tags": [
+    "ai-industry",
+    "ai-models"
+   ],
+   "importance": 65,
+   "imageURL": "https://vectorwire.ai/img/fd117b04-6259-4928-9f8f-e3f51a21510e?ar=16x9"
   },
   {
    "id": "2026-12-22-kimi-k3-2-flash",
@@ -2664,5 +2950,5 @@
    "imageURL": "https://techcrunch.com/wp-content/uploads/2026/09/GettyImages-2294192768.jpg?resize=1200,798"
   }
  ],
- "generatedAt": "2026-12-24T09:01:24.919063+00:00"
+ "generatedAt": "2026-12-25T09:14:28.920774+00:00"
 }
