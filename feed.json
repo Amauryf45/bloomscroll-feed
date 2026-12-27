@@ -601,6 +601,37 @@
    "imageURL": "https://vectorwire.ai/img/fd117b04-6259-4928-9f8f-e3f51a21510e?ar=16x9"
   },
   {
+   "id": "2026-12-22-epoch-laptop-open-models-11-month-gap",
+   "date": "2026-12-22",
+   "headline": "Epoch AI: laptop-sized open models reach frontier level about 11 months later",
+   "short": "Epoch AI measured how long open-weight models under 40B parameters, small enough for a 48GB MacBook Pro, take to match frontier scores on its capability index: 11.2 months on average since January 2024. The gap is widening, from 6.3 months in early 2024 to 16.2 months now.",
+   "keyPoints": [
+    "The average lag is 11.2 months, with a 90% confidence interval of 9.8 to 12.2 months, measured on the Epoch Capabilities Index (ECI) as of 21 December 2026.",
+    "\"Laptop-sized\" means a downloadable open-weight model under 40 billion parameters that gives at least a 256,000-token context window on a 48GB MacBook Pro.",
+    "The frontier trend rises 17.2 ECI points per year against about 13.5 for small open models, so the gap grew from 6.3 months in January 2024 to 16.2 months in December 2026.",
+    "The current small-model record is Meta's Muse Glimmer 1.5 (30B parameters, released 18 December) at ECI 156.3, close to Claude Opus 4.6 and Gemini 3.1 Pro from February 2026.",
+    "On coding benchmarks the lag is shorter, 6.4 months on Terminal-Bench 4.1 and at least 5.0 months on FrontierCode 2.0, but it is 28.5 months on offline factual recall, which tracks parameter count.",
+    "In a one-hour coding-agent test on an M5 Pro MacBook, Qwen4 35B-A3B ran at 157 tokens per second, Inkling 2 Mini at 72 and Muse Glimmer 1.5 at 38.",
+    "If the trend holds, a laptop-sized open model would match Claude Fable 5 around mid-2027, but Epoch warns that few record-setting small models exist, so that rate is uncertain."
+   ],
+   "whyItMatters": "It gives a measured basis for deciding when local models are good enough for coding work: roughly half a year behind the frontier on agentic coding, much further behind on factual recall.",
+   "sources": [
+    {
+     "title": "Laptop-sized open models match frontier 11 months later",
+     "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+    },
+    {
+     "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later (Hacker News)",
+     "url": "https://news.ycombinator.com/item?id=51062875"
+    }
+   ],
+   "tags": [
+    "ai-models"
+   ],
+   "importance": 62,
+   "imageURL": "https://epoch.ai/assets/images/data-insights/laptop-open-models-eci-gap/t-laptop-open-models-eci-gap.png"
+  },
+  {
    "id": "2026-12-22-kimi-k3-2-flash",
    "date": "2026-12-22",
    "headline": "Moonshot releases Kimi K3.2 Flash, a cheap 1M-context model for subagents; weights to follow",
@@ -1015,6 +1046,33 @@
    ],
    "importance": 50,
    "imageURL": "https://openrouter.ai/blog/images/verified-zdr.png"
+  },
+  {
+   "id": "2026-12-21-claude-saved-logins-us-beta",
+   "date": "2026-12-21",
+   "headline": "Claude can now store site passwords and sign in for you, in a US-only beta",
+   "short": "Anthropic is rolling out saved logins for Claude on Pro, Max and Ultra plans in the US. Claude can sign in to sites in its cloud browser or the Mac app's browser, either with a passkey check each time or, if you choose, with no confirmation at all.",
+   "keyPoints": [
+    "Anthropic's help page, last updated on 21 December, describes the feature as a beta rolling out gradually on Pro, Max and Ultra plans, and usable only while you are in the US.",
+    "It works in Claude on the web, Claude for Mac, Claude for iOS and Claude Duet, but not yet in Claude for Windows, Claude for Android or Claude in Chrome.",
+    "The default mode, \"Ask every time\", needs your passkey for each sign-in and adds a layer of encryption with a key Anthropic does not hold.",
+    "In \"Always allow\" mode Claude signs in without asking, and a scheduled task can reuse the login after one approval, so Claude can act as you on that site while you are away.",
+    "Passwords are encrypted with AES-256-GCM, are typed into the site's sign-in page and not the chat, and expire 90 days after you last saved them.",
+    "With the cloud browser the password is entered in a browser on Anthropic's servers in both modes, and Anthropic can always see the site and the username.",
+    "This summary rests on the help page alone: no announcement post was found on Anthropic's news page or the Claude blog, and the page says nothing about the EU."
+   ],
+   "whyItMatters": "Agents holding real credentials and logging in unattended is a new trust model, and the design here (passkey gating, expiry, per-task approval) is a reference for anyone building agents. It is not available in France for now.",
+   "sources": [
+    {
+     "title": "Save logins so Claude can sign in for you",
+     "url": "https://support.claude.com/en/articles/19073289-save-logins-so-claude-can-sign-in-for-you"
+    }
+   ],
+   "tags": [
+    "ai-agents"
+   ],
+   "importance": 45,
+   "imageURL": "https://downloads.intercomcdn.com/i/o/lupk8zyo/792494/717b10d3ebd874823db64841659b/76f3062d78ebbb04863fb1de3ef9cca0.png"
   },
   {
    "id": "2026-12-21-ios-27-3-1-exploited-mobilebackup-flaw",
@@ -3089,5 +3147,5 @@
    "imageURL": "https://techcrunch.com/wp-content/uploads/2026/09/GettyImages-2294192768.jpg?resize=1200,798"
   }
  ],
- "generatedAt": "2026-12-26T11:10:28.362118+00:00"
+ "generatedAt": "2026-12-27T17:52:50.258148+00:00"
 }
