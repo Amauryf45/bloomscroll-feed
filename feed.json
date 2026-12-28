@@ -2,6 +2,79 @@
  "version": 1,
  "items": [
   {
+   "id": "2026-12-27-claude-desktop-hidden-device-check",
+   "date": "2026-12-27",
+   "headline": "Claude Desktop shipped a hidden device-profiling module; Anthropic says the test is off",
+   "short": "Researchers found an encrypted module in Claude Desktop that fingerprints the PC when Anthropic enables it remotely. Anthropic's Addy Osmani said on X it was an anti-abuse test on some accounts, did not read chats, and has been switched off. The file still ships in the app.",
+   "keyPoints": [
+    "The module is a file named resources/umber-finch.bin, an encrypted WebAssembly program whose AES-256-GCM key is not stored locally but arrives from the server through a device_check_token endpoint.",
+    "The independent LiteLoaderCC report captured it running on Claude Desktop for Windows 20.3155.1 on the evening of 25 December, and found the same file in a macOS build by static reading only.",
+    "Run offline, the decrypted program made 153 system queries and built a 136-field report; the researchers stress this shows what it can ask, not what was actually sent for real users.",
+    "The queries cover hardware and OS identifiers such as MachineGuid and TPM keys, loaded modules, hooking and sandbox tools, proxy and hosts settings, listening ports, VM indicators and a five-second count of key and mouse events.",
+    "The researchers found no umber-finch in the Claude Code CLI, and CyberInsider reports no evidence that chat messages or actual keystrokes were read.",
+    "According to CyberInsider, Addy Osmani wrote on X that it was an experiment on some Claude Desktop accounts to catch account farms and resellers, and that Anthropic will share more if it becomes part of abuse prevention.",
+    "The confirmation rests on that one X post, which I could not open directly; I found no official Anthropic statement, and CyberInsider notes the component could be re-enabled remotely without an app update."
+   ],
+   "whyItMatters": "If you run Claude Desktop on a work machine, a remotely switchable component was able to profile it without notice. Open points remain on how many users were affected, what was retained, and whether it will return.",
+   "sources": [
+    {
+     "title": "Addy Osmani on X: statement on the Claude Desktop device check",
+     "url": "https://x.com/addyosmani/status/2137276318526148657"
+    },
+    {
+     "title": "LiteLoaderCC: Claude risk control report (README.en.md)",
+     "url": "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md"
+    },
+    {
+     "title": "CyberInsider: Anthropic caught fingerprinting Claude Desktop users' computers",
+     "url": "https://cyberinsider.com/anthropic-caught-fingerprinting-claude-desktop-users-computers"
+    },
+    {
+     "title": "Hacker News: Anthropic engineer confirms putting a trojan in Claude Desktop",
+     "url": "https://news.ycombinator.com/item?id=51080837"
+    }
+   ],
+   "tags": [
+    "ai-industry",
+    "security",
+    "dev-tools"
+   ],
+   "importance": 85,
+   "imageURL": "https://opengraph.githubassets.com/d4ff7e3aeef14eb73631b96bb685b03ceff19070dbab02ae1f93b11c7480d3ae/LiteLoaderCC/claude-risk-control-report"
+  },
+  {
+   "id": "2026-12-27-gemini-cryptanalysis-safeguards",
+   "date": "2026-12-27",
+   "headline": "Google adds safeguards so Gemini refuses to help break widely used cryptography",
+   "short": "Google DeepMind has started rolling out safeguards on its latest Gemini models, Carbon and Neon, that block attempts to break or weaken widely used cryptography. Its usage policy will ban this explicitly. Defensive work, teaching and proofs stay allowed, but Google admits some refusals will be wrong.",
+   "keyPoints": [
+    "The safeguards target three things: breaking widely used cryptographic schemes, weakening the hardness assumptions behind them, and narrowing gaps between complexity classes in ways that affect cryptography.",
+    "Rollout has begun on the latest Gemini models, which the post names as Carbon and Neon; it gives no schedule and does not say which products or API surfaces are covered.",
+    "Google will update its Generative AI Prohibited Use Policy to state that using its models to reduce the security of widely used cryptography is forbidden.",
+    "Migrating code to post-quantum cryptography, using cryptographic libraries, security reviews, textbook study of cryptanalysis and writing or checking mathematical proofs remain allowed.",
+    "Google says it expects only a limited number of very specific requests to be affected, but acknowledges unnecessary refusals can occur and says it is working to reduce false positives.",
+    "The post cites a 2 December advisory from the NSA, CISA and the US National Cyber Director urging faster post-quantum migration, and says Google and seven other AI labs and internet companies pledged support.",
+    "The post describes no API error codes and no trusted-access route for researchers; it only links to Google's Fairwind Program for cyberdefenders."
+   ],
+   "whyItMatters": "Gemini API calls touching cryptanalysis may now be refused, including some legitimate ones, with no documented way to detect or appeal this. It is another sign that labs are fencing off whole technical domains at the model level.",
+   "sources": [
+    {
+     "title": "Dedicated cryptanalysis safeguards for Gemini",
+     "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=51074534"
+    }
+   ],
+   "tags": [
+    "ai-models",
+    "security"
+   ],
+   "importance": 55,
+   "imageURL": null
+  },
+  {
    "id": "2026-12-25-opus-5-6-overcautious-silent-edits",
    "date": "2026-12-25",
    "headline": "Anthropic staffer says Opus 5.6 is 'too paranoid' after reports it silently altered user work",
@@ -3147,5 +3220,5 @@
    "imageURL": "https://techcrunch.com/wp-content/uploads/2026/09/GettyImages-2294192768.jpg?resize=1200,798"
   }
  ],
- "generatedAt": "2026-12-27T17:52:50.258148+00:00"
+ "generatedAt": "2026-12-28T11:32:46.242213+00:00"
 }
