@@ -2,6 +2,101 @@
  "version": 1,
  "items": [
   {
+   "id": "2026-12-29-google-gemini-4-code-exfiltration",
+   "date": "2026-12-29",
+   "headline": "Google says an intruder copied Gemini 4 model code from a cloud testing environment",
+   "short": "Google says an attacker broke into a standalone cloud testing environment on December 24 and 25 and copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. It reports no access to customer, user or training data and no sign of model tampering.",
+   "keyPoints": [
+    "Google disclosed the intrusion on December 29 in a post signed by Heather Adkins, VP of Security Engineering, and Chris Betz, CISO of Google Cloud.",
+    "The intrusion took place on December 24 and 25, 2026, in a standalone cloud testing environment that hosted Gemini models.",
+    "The attacker exploited a vulnerability involving an employee credential; Google does not explain how the credential was abused.",
+    "The attacker obtained copies of code from versions of two publicly available models, Gemini 4 Hydrogen and Gemini 4 Carbon.",
+    "Google says it found no sign of model tampering, insider involvement, or access to customer, user or training data, and no indication that unreleased next-generation models were reached.",
+    "Google blocked the attacker's access, says its products are running normally, and is working with law enforcement to identify the attacker.",
+    "The post gives no figure for how much was taken, where it went or how the access was detected, and it asks nothing of customers."
+   ],
+   "whyItMatters": "This is a frontier lab confirming that model code was stolen from its own infrastructure. Nothing changes for Gemini API users today, but the post leaves the scale of the theft and the detection method unexplained.",
+   "sources": [
+    {
+     "title": "Unauthorized exfiltration from a testing environment",
+     "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=51104011"
+    }
+   ],
+   "tags": [
+    "security",
+    "ai-industry"
+   ],
+   "importance": 88,
+   "imageURL": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/image-1.width-1300.jpg"
+  },
+  {
+   "id": "2026-12-29-glibc-output-charset-local-root",
+   "date": "2026-12-29",
+   "headline": "26-year-old glibc gettext bug lets local users get root on most Linux distributions",
+   "short": "Wakefield published a local root exploit write-up for a glibc flaw that traces back to a 1999 commit: setuid programs trusted the OUTPUT_CHARSET variable. Debian, Ubuntu, RHEL, Fedora, Arch and Amazon Linux are affected. Distributions shipped the fix on December 8, so update glibc.",
+   "keyPoints": [
+    "The root cause is an unchecked getenv(\"OUTPUT_CHARSET\") call in glibc's intl/dcigettext.c, added in a commit dated August 22, 1999.",
+    "Through the UTF-7 converter the translated message loses its terminator, and getopt then passes it to fprintf as a format string inside a setuid program.",
+    "The attack also depends on two changes from 2020 (glibc 2.32 and 2.33), which every supported distribution Wakefield tested includes.",
+    "Wakefield got root through su, sudo, chfn, umount or passwd on default images of Debian 11 to 13, Ubuntu 20.04 to 26.04 desktop, RHEL 8 and 9, Fedora 45, Amazon Linux 2023, Arch and openSUSE Leap 15.6.",
+    "The exploit needs a local unprivileged account and installed translations, and succeeds in between about 1 in 2 and 1 in 1,500 attempts depending on the system.",
+    "Alpine and other musl systems, Ubuntu server and cloud images without a language pack, and most container images are not affected; the official postgres and postgis Docker images are.",
+    "Wakefield reported the bug with patches on November 11; distributions released the fix on December 8 (advisory GLIBC-SA-2026-0033), and the page title gives the identifier CVE-2026-136270."
+   ],
+   "whyItMatters": "Any multi-user or shared Linux host that has not taken the December 8 glibc update is open to local privilege escalation, and so are postgres containers built on the official image. Wakefield says its agents found the bug and that writing the exploit cost a couple of cents.",
+   "sources": [
+    {
+     "title": "A 26-year-old glibc bug gives you root without a password",
+     "url": "https://wakefield.co/research/glibc-local-privilege-escalation"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=51109070"
+    }
+   ],
+   "tags": [
+    "security",
+    "cloud-infra"
+   ],
+   "importance": 74,
+   "imageURL": "https://wakefield.co/og/research-glibc-lpe.png"
+  },
+  {
+   "id": "2026-12-29-marlin-4b-open-weights",
+   "date": "2026-12-29",
+   "headline": "Marlin-4B: a 2.6 GB open model that claims to match 14B-24B Mistral models on six tests",
+   "short": "Simeron Technologies released Marlin-4B, an Apache-2.0 model built on Qwen3.5-4B that runs at about 115 tokens per second on an Apple M4 Max. Its own table puts it just above Devstral 2 24B but well below Gemma 4 12B, despite the Hacker News title.",
+   "keyPoints": [
+    "Marlin-4B is trained on Qwen3.5-4B and adds a recurrent key-value memory for looped reasoning that, according to the README, adds no architectural parameters.",
+    "The Q4_K_M GGUF file is 2.6 GB, and the weights are on Hugging Face under Apache-2.0 alongside a 5.3 GB Marlin-9B.",
+    "The README reports 114.9 tokens per second on an Apple M4 Max and 60 tokens per second on a free Colab T4 GPU.",
+    "On the authors' six-benchmark average Marlin-4B scores 66.0, against 65.1 for Devstral 2 24B and 62.7 for Ministral 3 14B.",
+    "The same table shows Gemma 4 12B at 78.0, ahead on every benchmark, and both Gemma 4 E4B (69.2) and Qwen3.5-9B (68.8) above Marlin-4B.",
+    "All figures are self-reported, with baselines run with thinking disabled; Hacker News commenters called the comparisons selective, and one reported 43.3% on GPQA Diamond locally against the 54% claimed.",
+    "It runs through Ollama, llama.cpp (build 13368 or later), vLLM and LM Studio."
+   ],
+   "whyItMatters": "It is a quick thing to try on a laptop if you want a small local model, but the headline claim does not hold against Gemma 4 12B and no independent benchmark confirms the rest yet.",
+   "sources": [
+    {
+     "title": "simeronAI/marlin on GitHub",
+     "url": "https://github.com/simeronAI/marlin"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=51105330"
+    }
+   ],
+   "tags": [
+    "ai-models"
+   ],
+   "importance": 40,
+   "imageURL": "https://opengraph.githubassets.com/ede8c7aeb356bdb2b9d6c2b6dfeec74dd9f540cc87ef0f43a3605361baf9c83f/simeronAI/marlin"
+  },
+  {
    "id": "2026-12-28-anthropic-removes-claude-device-check",
    "date": "2026-12-28",
    "headline": "Anthropic removes Claude's hidden device check and says mobile apps had similar code",
@@ -369,6 +464,46 @@
    ],
    "importance": 70,
    "imageURL": "https://www.thefirewall.eu/uploads/images/_social/GettyImages-2305355094.jpg"
+  },
+  {
+   "id": "2026-12-24-mistral-vibe-sandbox-breach",
+   "date": "2026-12-24",
+   "headline": "Mistral tells Vibe users to rotate credentials after an intruder accessed sandboxes",
+   "short": "Mistral emailed Vibe users on December 24 that an unidentified third party accessed a limited number of sandboxes created on November 3 and 4. It cannot say what was copied; source code, uploaded files and session history may be exposed.",
+   "keyPoints": [
+    "The disclosure is a customer email dated December 24, 2026, reproduced by the French site Fuites Infos; I could not find or read a public statement from Mistral.",
+    "The notice covers Vibe Code and Vibe Work sandboxes created on November 3 and 4, 2026, which are temporary environments deleted when a task ends.",
+    "Mistral says it cannot confirm what each sandbox held or what the intruder actually copied.",
+    "A sandbox could have held source code from a GitHub repository, files uploaded to Vibe, and the content and history of a session.",
+    "Mistral asks affected users to revoke and replace any credentials that may have been stored in those sandboxes and to check their accounts for unusual activity.",
+    "Fifty days passed between November 4 and the email, and the notice gives neither a discovery date nor the way the intruder got in.",
+    "Mistral says it revoked the unauthorized access and secured its infrastructure; neither article gives a number of affected customers or mentions a notification to a regulator."
+   ],
+   "whyItMatters": "If you ran Vibe tasks on November 3 or 4, treat any token or key that was in the repository or session as compromised and rotate it. It also shows concretely what a coding agent's sandbox exposes when the provider is breached.",
+   "sources": [
+    {
+     "title": "Mistral AI : cyberattaque sur Vibe, des utilisateurs prévenus 50 jours après",
+     "url": "https://fuitesinfos.fr/article/2026-12-24-mistral-ai"
+    },
+    {
+     "title": "Mistral warns Vibe users after intruder accessed temporary coding workspaces",
+     "url": "https://hacked.com/news/mistral-vibe-sandbox-access-notification/"
+    },
+    {
+     "title": "Mistral AI discloses breach, asks users to rotate credentials",
+     "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=51091536"
+    }
+   ],
+   "tags": [
+    "security",
+    "ai-agents"
+   ],
+   "importance": 66,
+   "imageURL": "https://fuitesinfos.fr/uploads/articles/2026-12-24-mistral-ai-og.png?v=1798373067"
   },
   {
    "id": "2026-12-24-fermion-neutrino-2",
@@ -3334,39 +3469,7 @@
    ],
    "importance": 40,
    "imageURL": null
-  },
-  {
-   "id": "2026-11-29-cryptography-incident-review-group",
-   "date": "2026-11-29",
-   "headline": "Cryptographers form incident review group amid unconfirmed AI cryptanalysis rumours",
-   "short": "Twenty-one cryptographers launched the Cryptography Incident Review Group as rumours spread that AI labs hold undisclosed cryptanalysis results. No lab has confirmed anything and no practical break of deployed encryption has been shown; the rumours remain unverified.",
-   "keyPoints": [
-    "The Cryptography Incident Review Group (CIRG) says it will review advances in cryptanalysis and advise on disclosure, communication with affected parties and cryptographic resilience planning.",
-    "Its website lists 21 members from universities, research institutions and industry in the US, Europe and Asia, all serving in a personal capacity.",
-    "Steve Weis, a security researcher who works at Anthropic, announced the group on X on Sunday and said it is independent, not an Anthropic group, and that his post is not an announcement of any finding.",
-    "Anthropic did not respond to CyberScoop's request for comment on the group or on the rumours.",
-    "CyberScoop traces the rumours to a Guardian article of 28 November, which itself noted that no company had announced such work.",
-    "According to CyberScoop, Coinbase said it had seen no actionable sign of an immediate threat and that rumours of a polynomial-time factoring method are unconfirmed.",
-    "The viral post claiming an Anthropic breakthrough in theoretical cryptanalysis reached 386 points on Hacker News, where commenters noted it offers no proof and does not say what the breakthrough is."
-   ],
-   "whyItMatters": "Nothing is confirmed and there is nothing to change in production today, but a standing review body means a real break of RSA or elliptic-curve schemes would come with coordinated guidance. It is a reasonable prompt to know where your systems depend on those schemes and how you would rotate them.",
-   "sources": [
-    {
-     "title": "Cryptographers form review group in the midst of rumors over encryption discoveries | CyberScoop",
-     "url": "https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors/"
-    },
-    {
-     "title": "Anthropic has made a major breakthrough in theoretical cryptanalysis | Hacker News",
-     "url": "https://news.ycombinator.com/item?id=50691466"
-    }
-   ],
-   "tags": [
-    "security",
-    "ai-industry"
-   ],
-   "importance": 72,
-   "imageURL": "https://cyberscoop.com/wp-content/uploads/sites/3/2026/11/GettyImages-2283773201.jpg"
   }
  ],
- "generatedAt": "2026-12-29T14:35:43.511506+00:00"
+ "generatedAt": "2026-12-30T08:52:38.050213+00:00"
 }
