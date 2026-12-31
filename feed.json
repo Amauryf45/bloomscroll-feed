@@ -2,6 +2,107 @@
  "version": 1,
  "items": [
   {
+   "id": "2026-12-30-nist-accelerated-crypto-transitions",
+   "date": "2026-12-30",
+   "headline": "NIST deprecates P-256 and Ed25519 now and sets 2027-2032 dates to retire RSA and ECC",
+   "short": "NIST published a new transition schedule for public-key cryptography. Elliptic curves under 384 bits, including P-256 and Ed25519, are deprecated immediately and disallowed after 2027. RSA and larger curves follow from 2028, with a general ban planned after 2032.",
+   "keyPoints": [
+    "The NIST page was created on December 23, 2026 and last updated on December 30, and says its statuses and dates supersede SP 800-131A and NIST IR 8547.",
+    "Elliptic-curve cryptography on curves smaller than 384 bits, with P-256 and Ed25519 named, is deprecated as of now.",
+    "Those curves become disallowed after December 31, 2027, except for legacy uses such as verifying existing signatures.",
+    "Finite-field Diffie-Hellman and MQV with FIPS 186-type parameters are disallowed immediately.",
+    "RSA and elliptic curves of P-384 and larger are deprecated after December 31, 2028, and quantum-vulnerable public-key algorithms are planned to be generally disallowed after December 31, 2032.",
+    "NIST cites progress toward a quantum computer, cryptanalytic advances disclosed by US frontier labs, and Executive Order 14412 as the reasons for speeding up.",
+    "The replacements named are ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205); a related NSA joint statement was published the same day but could not be read for this summary."
+   ],
+   "whyItMatters": "P-256 and Ed25519 sit under most TLS certificates, JWT signatures and SSH keys a backend uses, so this puts a one-year clock on them for anyone following NIST rules. Expect libraries, cloud providers and compliance frameworks to move to ML-KEM and ML-DSA on this schedule.",
+   "sources": [
+    {
+     "title": "Cryptographic Algorithm Transitions | CSRC",
+     "url": "https://csrc.nist.gov/projects/crypto-transitions"
+    },
+    {
+     "title": "USG Follow-Up Joint Statement on Post Quantum Cryptography",
+     "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/"
+    },
+    {
+     "title": "Hacker News discussion: Cryptographic Algorithm Transitions",
+     "url": "https://news.ycombinator.com/item?id=51125724"
+    }
+   ],
+   "tags": [
+    "security",
+    "regulation"
+   ],
+   "importance": 85,
+   "imageURL": null
+  },
+  {
+   "id": "2026-12-30-ladybird-windows-alpha",
+   "date": "2026-12-30",
+   "headline": "Ladybird browser releases its first Windows alpha, for x64 PCs",
+   "short": "The independent Ladybird browser is now available for Windows as an alpha, starting with version 2026.53.0. It is a native build using the same engine as the macOS and Linux versions. The project makes no security promises for the alpha.",
+   "keyPoints": [
+    "Andreas Kling announced the Windows alpha on December 30, 2026, starting with version 2026.53.0.",
+    "The Windows version is a native build that shares its engine with the macOS and Linux versions.",
+    "Pages are drawn with Direct3D, video is decoded on the GPU, and web content runs in a sandbox.",
+    "The build is for x64 PCs only for now.",
+    "Ladybird on Windows can download and install its own updates, and uses Windows spell checking and media controls.",
+    "Users can report a broken site from inside the browser and choose whether to send crash reports.",
+    "The team says the Windows release was planned for much later and was moved up because of user demand."
+   ],
+   "whyItMatters": "A browser engine that is not Chromium, WebKit or Gecko now runs on all three desktop systems, which makes it a realistic extra target for web compatibility testing. It is still an alpha and should not be used for anything sensitive.",
+   "sources": [
+    {
+     "title": "Ladybird is now available for Windows",
+     "url": "https://ladybird.org/posts/windows-alpha/"
+    },
+    {
+     "title": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=51120999"
+    }
+   ],
+   "tags": [
+    "dev-tools"
+   ],
+   "importance": 55,
+   "imageURL": null
+  },
+  {
+   "id": "2026-12-30-qwen-image-3-5-audio-4-closed",
+   "date": "2026-12-30",
+   "headline": "Alibaba ships Qwen Image 3.5 and Qwen Audio 4 TTS, without open weights",
+   "short": "Alibaba released Qwen Image 3.5, a combined image generation and editing model, and Qwen Audio 4 TTS. Both rank near the top of public leaderboards. Unlike earlier Qwen releases, neither comes with open weights, according to Latent Space.",
+   "keyPoints": [
+    "Qwen Image 3.5 handles text-to-image, image-to-image and multi-turn editing in one model, with up to 10 reference images and outputs up to 4.2 megapixels.",
+    "On Arena it is tied for third place in Image Edit with 1,481 points and is fourth in Multi Image Edit.",
+    "Qwen Audio 4 TTS is first in English on both Artificial Analysis Speech Arena leaderboards and third in Mandarin.",
+    "Image output costs $0.012 per image at 1K and $0.024 at 2K, compared with $40 per 1,000 1K images for Qwen-Image-3.0-Pro.",
+    "Qwen Image 3.5 is available on QwenCloud and fal, while Qwen Audio 4 API access is limited to Aliyun for now.",
+    "Latent Space reports that the models are not open-weight and that no training details were published; Alibaba's own blog page could not be read for this summary."
+   ],
+   "whyItMatters": "Qwen was one of the main sources of strong open-weight multimodal models, so a closed release matters if you self-host. The API prices are low enough to be worth comparing against OpenAI and Google for image editing.",
+   "sources": [
+    {
+     "title": "Qwen-Image-3.5 announcement (Qwen blog)",
+     "url": "https://qwen.ai/blog?id=qwen-image-3.5"
+    },
+    {
+     "title": "[AINews] Alibaba ships the #3 Image model (and the #1 TTS model): Qwen Image 3.5 and Qwen Audio 4... but no longer open",
+     "url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/"
+    },
+    {
+     "title": "Alibaba Qwen announcement on X",
+     "url": "https://x.com/Alibaba_Qwen/status/2138184689110405281"
+    }
+   ],
+   "tags": [
+    "ai-models"
+   ],
+   "importance": 40,
+   "imageURL": "https://img.alicdn.com/imgextra/i4/O1CN01OXv3EM1FN8t9W4P79_!!6000000000474-2-tps-80-80.png"
+  },
+  {
    "id": "2026-12-29-google-gemini-4-code-exfiltration",
    "date": "2026-12-29",
    "headline": "Google says an intruder copied Gemini 4 model code from a cloud testing environment",
@@ -3270,206 +3371,7 @@
    ],
    "importance": 62,
    "imageURL": "https://opengraph.githubassets.com/d56e23d470abcdd8daf4f01d75a0b1e6abfb5b078bf445023dfdb45da1b868c7/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8"
-  },
-  {
-   "id": "2026-11-30-anthropic-lattice-cryptanalysis-papers",
-   "date": "2026-11-30",
-   "headline": "Anthropic releases AI-found quantum lattice attack; experts say ML-KEM is not broken",
-   "short": "Anthropic published four lattice papers found by an internal Claude model and proved in Lean 4. One gives a quasi-polynomial quantum attack on low-rank Ring-LWE and Module-LWE. A cryptographers' group says the attack costs far too much to threaten ML-KEM or ML-DSA.",
-   "keyPoints": [
-    "Anthropic's formal-math repository holds four papers on lattices. Its README says an internal research Claude model found the results and AI models wrote the Lean 4 formalization.",
-    "The main result is a quantum algorithm that runs in quasi-polynomial time (n^O(log n) for fixed rank) against some Ring-LWE and Module-LWE problems over power-of-two cyclotomic rings. Its cost grows exponentially with the module rank.",
-    "The Cryptography Incident Review Group (CIRG) issued a statement on Nov 30. It says the attack needs an enormous amount of quantum computation and comes nowhere near breaking NIST's ML-KEM and ML-DSA standards.",
-    "CIRG found no better classical attack on mainstream lattice schemes and no quantum attack on unstructured lattices. Anthropic had shared the results with some CIRG members on Nov 16.",
-    "CIRG says the move to post-quantum cryptography should continue. Its advice is to pick the highest security level available, use hybrid schemes and build systems that can swap algorithms quickly.",
-    "Scott Aaronson calls it a major cryptanalysis result but not an imminent danger. He says he is uneasy that ML-KEM-512, which uses rank 2, now stays safe only because the attack's constant factors are huge.",
-    "The Lean proofs check 132 main theorem statements and 190 intermediate ones. A full build takes a little over an hour on 12 cores."
-   ],
-   "whyItMatters": "Lattice schemes underpin the post-quantum key exchange now being deployed in TLS and elsewhere. Nothing needs to change today, but the expert advice now favours higher security levels and hybrid schemes. This is the first published substance behind last week's rumours.",
-   "sources": [
-    {
-     "title": "anthropics/formal-math: Four papers on lattices, a Lean 4 formalization",
-     "url": "https://github.com/anthropics/formal-math/tree/main/lattices"
-    },
-    {
-     "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography (CIRG)",
-     "url": "https://cirg.org/statements/1/"
-    },
-    {
-     "title": "Now It Can Be Told (Scott Aaronson)",
-     "url": "https://scottaaronson.blog/?p=10405"
-    },
-    {
-     "title": "Hacker News discussion",
-     "url": "https://news.ycombinator.com/item?id=50707834"
-    }
-   ],
-   "tags": [
-    "security",
-    "ai-industry"
-   ],
-   "importance": 88,
-   "imageURL": "https://opengraph.githubassets.com/b54427ba467766f8e3667369a7619ac2f933531421d2f04ca6909c2bb7fded91/anthropics/formal-math"
-  },
-  {
-   "id": "2026-11-30-antigravity-custom-agent-quota-reverted",
-   "date": "2026-11-30",
-   "headline": "Google reverts 4x quota charge for custom agents in Antigravity CLI after backlash",
-   "short": "Since version 1.5.17, Google's Antigravity CLI billed custom-agent sessions over ACP at about four times the quota of the default agent. A maintainer first called it intentional, then said on Nov 30 the change had been reverted after a backlash.",
-   "keyPoints": [
-    "A user opened issue #1890 on 26 November reporting that `agy acp --agent <custom-agent>` drew four times the Gemini weekly and 5-hour quota per token in 1.5.17 compared with 1.5.16.",
-    "The reporter measured this on a consumer plan by reading `/usage` before and after two turns per configuration, and saw no change for the default agent.",
-    "A custom agent here is a user-defined agent file under `.agents/agents/`, selected with `--agent` and driven through the Agent Client Protocol over stdio.",
-    "On 27 November a Google maintainer closed the issue, saying the higher rate for custom-agent requests was intentional and not a regression.",
-    "On 30 November the same maintainer said the change had been made to combat abuse and has now been reverted, with no update needed on the user side.",
-    "The maintainer added that the team will look for other ways to curtail abuse.",
-    "One user on a Gemini Enterprise Plus project reported no multiplier on version 1.5.20, so the effect may have been limited to consumer plans."
-   ],
-   "whyItMatters": "If you drive Antigravity from another editor or your own harness through ACP, your quota should be back to normal. The episode shows that subscription quotas for third-party agent use can change without notice.",
-   "sources": [
-    {
-     "title": "[Bug]: agy acp --agent <custom-agent> consumes 4x Gemini quota per token in 1.5.17 vs 1.5.16 · Issue #1890 · google-antigravity/antigravity-cli",
-     "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890"
-    },
-    {
-     "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token | Hacker News",
-     "url": "https://news.ycombinator.com/item?id=50686688"
-    }
-   ],
-   "tags": [
-    "ai-agents",
-    "dev-tools"
-   ],
-   "importance": 55,
-   "imageURL": "https://opengraph.githubassets.com/702ff8a3e7f35cc7bf79459c22167deb24c6cb7be626ffc1df860eab7574c2b0/google-antigravity/antigravity-cli/issues/1890"
-  },
-  {
-   "id": "2026-11-30-google-antigravity-bans-scoped",
-   "date": "2026-11-30",
-   "headline": "Google limits Antigravity bans to the tool, not the whole Google account",
-   "short": "After a Google account suspension went viral, Google said its anti-hijacking systems caused it, not Gemini or Antigravity use, and that it is expanding SMS verification. The updated Antigravity terms say a violation now suspends only Antigravity access, with a way to appeal.",
-   "keyPoints": [
-    "A user's whole Google account was suspended on Nov 28 after they activated a gifted trial. This raised fears that using Google's AI tools could cost developers access to Gmail and other services.",
-    "Google said the cause was automated systems that look for signs of account hijacking or abuse, not Antigravity or Gemini usage, and that such false positives are rare.",
-    "Google says SMS verification usually resolves these cases and that it is expanding its use, starting Nov 30. An appeal process remains the fallback.",
-    "Google says real policy violations lead it to disable only the service concerned, after warning the user, and the rest of the account is not affected.",
-    "Point 6 of the Antigravity terms used to allow suspending or terminating Antigravity and Gemini CLI accounts. It now allows only suspending Antigravity access, with an appeal path to get it back.",
-    "The terms now explicitly allow running the unmodified Antigravity harness through third-party UIs, subagents, the headless CLI and custom agents or MCP servers. Reselling or pooling entitlements is still forbidden."
-   ],
-   "whyItMatters": "You can now use Antigravity and Gemini tooling without risking your whole Google account. Custom agent and MCP setups are now explicitly allowed.",
-   "sources": [
-    {
-     "title": "Google updates Antigravity terms on account bans (9to5Google)",
-     "url": "https://9to5google.com/2026/11/30/google-antigravity-terms-account-bans/"
-    },
-    {
-     "title": "Google expands SMS verification after account suspension (9to5Google)",
-     "url": "https://9to5google.com/2026/11/29/google-account-suspensions-sms/"
-    },
-    {
-     "title": "Banned from Google?",
-     "url": "https://bannedfromgoogle.com/"
-    },
-    {
-     "title": "Hacker News discussion",
-     "url": "https://news.ycombinator.com/item?id=50687973"
-    }
-   ],
-   "tags": [
-    "ai-agents",
-    "dev-tools"
-   ],
-   "importance": 52,
-   "imageURL": "https://9to5google.com/wp-content/uploads/sites/4/2026/05/Google-Antigravity-1.jpg?quality=82&strip=all&resize=1200,628"
-  },
-  {
-   "id": "2026-11-30-mistral-multimodal-embed-clipstral",
-   "date": "2026-11-30",
-   "headline": "Mistral releases Clipstral, an open-weight embedding model for images, video and text",
-   "short": "Mistral Multimodal Embed (Clipstral) is a 1.24B-parameter model under Apache 2.0. It maps images, short videos and text in many languages into one 1024-dimension space for search and retrieval, and runs on a single GPU.",
-   "keyPoints": [
-    "The model has 1.24B parameters: a 409M vision encoder, a 50M video encoder and a 783M text encoder.",
-    "It keeps images at their native resolution and aspect ratio, encodes video as 16-frame clips and accepts text of any length. Everything lands in shared 1024-dimension vectors.",
-    "Mistral tested it on 37 benchmarks against 14 open-weight encoders of up to 4B parameters. It reports the best mean image retrieval score, 80.2% R@1, and admits some rivals lead on classification.",
-    "On XM3600 retrieval across 36 languages it scores 59.7 R@1, against 56.6 for MetaCLIP 2-bigG, according to Mistral.",
-    "Weights and inference code are on Hugging Face under Apache 2.0. The model can run on a single H100 or H200, on-premise or in a VPC.",
-    "Fine-tuning is sold through Mistral Forge via the sales team. The announcement gives no API pricing."
-   ],
-   "whyItMatters": "This French model is a permissively licensed embedder you can host yourself. It can power RAG or media search over images and video on your own infrastructure.",
-   "sources": [
-    {
-     "title": "Introducing Mistral Multimodal Embed",
-     "url": "https://mistral.ai/news/mistral-multimodal-embed/"
-    }
-   ],
-   "tags": [
-    "ai-models"
-   ],
-   "importance": 50,
-   "imageURL": "https://mistral.ai/cms-media/api/media/file/Social%20-%20Clipstral.png"
-  },
-  {
-   "id": "2026-11-30-nvdriver-rust-nvidia-kernel-driver",
-   "date": "2026-11-30",
-   "headline": "Nvdriver: an open-source Rust kernel driver that claims to replace Nvidia's own",
-   "short": "Nvdriver is an MIT-licensed Linux kernel driver for Nvidia GPUs, written in Rust. Its authors say unmodified CUDA, PyTorch and llama.cpp run on it. Only V100 cards have been tested on real hardware; other generations have been checked only in emulation.",
-   "keyPoints": [
-    "It is written in no_std Rust with a small C shim and builds a module meant as a drop-in replacement for Nvidia's proprietary kernel driver. It is MIT-licensed.",
-    "The README reports that a 77-test CUDA parity suite passes, using libcuda, PyTorch, cuDNN, NCCL and nvidia-smi, on eight V100-SXM2 GPUs.",
-    "Support for Maxwell through Blackwell is written but checked only with mocks and emulation. Display output has not been validated on real hardware, and Jetson boards are not supported.",
-    "The project's own V100 benchmarks show memory bandwidth rising from about 822 to 1,042 GB/s compared with Nvidia's 580 driver, mostly from higher HBM2 clocks.",
-    "It also claims to remove limits found in Nvidia's closed driver, such as NVENC session caps and vGPU licence checks. The repo includes reverse-engineering notes on Nvidia's 580 driver.",
-    "The project calls itself clean-room but does not explain its process. It has about 2.5k GitHub stars and is still at an early stage."
-   ],
-   "whyItMatters": "If it matures, Linux GPU servers would have an open, auditable alternative to Nvidia's driver for CUDA workloads. For now it is an experiment, not something to run in production.",
-   "sources": [
-    {
-     "title": "QuixiAI/nvdriver on GitHub",
-     "url": "https://github.com/QuixiAI/nvdriver"
-    },
-    {
-     "title": "Hacker News discussion",
-     "url": "https://news.ycombinator.com/item?id=50698903"
-    }
-   ],
-   "tags": [
-    "cloud-infra",
-    "languages"
-   ],
-   "importance": 45,
-   "imageURL": "https://opengraph.githubassets.com/ce4395c5a9cad442cb49cffd808b84f3fd72d071918dfae9307662b73ba69add/QuixiAI/nvdriver"
-  },
-  {
-   "id": "2026-11-30-openai-capability-limits-proposal",
-   "date": "2026-11-30",
-   "headline": "OpenAI proposes capability limits gated by safeguards, says it paused top-model training",
-   "short": "In a post signed by Sam Altman and Greg Brockman, OpenAI asks frontier labs to agree on common standards: limits on AI capability relative to humans, raised only once safeguards are proven. It also says it paused training of its most capable models in September for safety work.",
-   "keyPoints": [
-    "The post appeared on Nov 30, signed by Sam Altman, Greg Brockman and OpenAI. It sets out principles, not a detailed standard: there are no numeric thresholds and no enforcement mechanism.",
-    "It proposes limits on how far superintelligence may exceed human capability, to be relaxed as safety, security and alignment techniques improve.",
-    "Moving past each capability threshold would require showing that adequate safeguards are in place. Later thresholds would focus on whether models can be monitored.",
-    "OpenAI says the best basis for these thresholds is its own 'perplexity' measure, which it calls its closest proxy for model IQ. It promises to publish its progress on that measure.",
-    "The company says it paused training and evaluation of its most capable models in September to do safety and security work.",
-    "The proposal is addressed to frontier labs. It does not explicitly ask for legislation."
-   ],
-   "whyItMatters": "OpenAI is signalling that it may slow or gate its frontier releases, which would affect how fast new models arrive. The proposal only matters if other labs sign on.",
-   "sources": [
-    {
-     "title": "People must remain in control of the future",
-     "url": "https://openai.com/index/people-must-remain-in-control-of-the-future"
-    },
-    {
-     "title": "Hacker News discussion",
-     "url": "https://news.ycombinator.com/item?id=50704063"
-    }
-   ],
-   "tags": [
-    "ai-industry",
-    "regulation"
-   ],
-   "importance": 40,
-   "imageURL": null
   }
  ],
- "generatedAt": "2026-12-30T08:52:38.050213+00:00"
+ "generatedAt": "2026-12-31T09:02:17.347255+00:00"
 }
